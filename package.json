@@ -1,15 +1,15 @@
 {
-  "name": "yuan-campus-market",
+  "name": "sun-campus-market",
   "version": "1.0.0",
   "private": true,
-  "description": "校园二手交易平台（模仿）| 原生 HTML/CSS/JavaScript + Supabase",
+  "description": "校园二手交易平台（模仿）| 原生 HTML/CSS/JavaScript + 本地 Node 后台 + Supabase / MySQL",
   "scripts": {
-    "dev": "serve frontend -l 5173"
+    "dev": "node backend/sun_server.js",
+    "start": "node backend/sun_server.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.58.0"
-  },
-  "devDependencies": {
-    "serve": "^14.2.4"
+    "@supabase/supabase-js": "^2.58.0",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
   }
 }

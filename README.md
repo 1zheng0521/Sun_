@@ -12,21 +12,25 @@
 .
 ├─ frontend/              # 前端（原生 HTML / CSS / JavaScript）
 │  ├─ index.html          # 首页：署名信息 + 页面导航 + canvas 背景动画
+│  ├─ database.html       # 数据库连接页：用户名/密码 → 连接 MySQL
 │  ├─ css/
-│  │  └─ sun_style.css   # 页面样式
+│  │  └─ sun_style.css    # 页面样式
 │  ├─ js/
-│  │  ├─ sun_canvas.js   # canvas 粒子背景动画
-│  │  ├─ sun_supabase.js # Supabase 客户端初始化
+│  │  ├─ sun_canvas.js    # canvas 粒子背景动画
+│  │  ├─ sun_database.js  # 数据库连接页交互
+│  │  ├─ sun_supabase.js  # Supabase 客户端初始化
 │  │  └─ vendor/
 │  │     └─ supabase.js   # supabase-js 本地副本（由 npm 包复制，非 CDN 引用）
 │  ├─ fonts/              # iconfont 图标文件（预留）
 │  └─ images/             # 图片资源（预留）
+├─ backend/
+│  └─ sun_server.js       # 本地后台（Express）：托管前端 + MySQL 连接测试接口
 ├─ package.json
-├─ sun_run.bat           # 一键启动本地服务并打开首页（UTF-8）
+├─ sun_run.bat            # 一键启动本地服务并打开首页（UTF-8）
 ├─ .gitignore
 ├─ AGENTS.md              # 项目开发规则
-├─ sunjiazheng_prompt.md # AI 开发指令记录（追加写入）
-└─ sun_database.md       # 数据库 SQL 记录（追加写入，建表后生成）
+├─ sunjiazheng_prompt.md  # AI 开发指令记录（追加写入）
+└─ sun_database.md        # 数据库 SQL 记录（追加写入，建表后生成）
 ```
 
 ## 本地运行
@@ -40,10 +44,20 @@
 
 ```bash
 npm install        # 安装依赖
-npm run dev        # 启动本地服务，默认 http://localhost:5173
+npm run dev        # 启动本地服务（Express），默认 http://localhost:5173
 ```
 
-也可直接用浏览器打开 `frontend/index.html`；使用 Supabase 登录等功能时请通过本地服务访问。
+服务由 `backend/sun_server.js` 提供：既托管 `frontend/` 静态页面，也提供 MySQL 连接接口。
+需通过本地服务访问页面，**直接双击 HTML 文件无法调用接口**。
+
+## 数据库连接页
+
+访问 http://localhost:5173/database.html
+
+- 默认用户名 `root`、密码 `123456`，服务器 `127.0.0.1:3306`（可用环境变量 `MYSQL_HOST` / `MYSQL_PORT` 覆盖）；
+- 前端提交 `POST /api/sun_database_connect`，由后台用 `mysql2` 建立连接并执行 `SELECT VERSION()`；
+- 成功显示绿色提示（含 MySQL 版本、主机、端口），失败显示红色提示（含错误码与原因）；
+- 服务端与浏览器控制台均输出请求结果和错误信息。
 
 ## Supabase 配置
 

@@ -340,6 +340,174 @@ body {
   transform: translateX(4px);
 }
 
+/* 数据库连接页表单 */
+.sun_panel {
+  margin-top: clamp(2rem, 5vh, 3rem);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--sun_line);
+  border-radius: calc(var(--sun_radius) + 4px);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018));
+  box-shadow: var(--sun_shadow);
+  backdrop-filter: blur(18px);
+  animation: sun_rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.sun_panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 1.3rem;
+}
+
+.sun_panel__title {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.03em;
+}
+
+.sun_panel__hint {
+  margin: 0;
+  color: var(--sun_dim);
+  font-size: 0.8rem;
+}
+
+.sun_form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.sun_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sun_field__label {
+  color: var(--sun_dim);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sun_input {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid var(--sun_line);
+  border-radius: 12px;
+  background: rgba(7, 10, 20, 0.6);
+  color: var(--sun_text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sun_input::placeholder {
+  color: rgba(148, 158, 184, 0.55);
+}
+
+.sun_input:focus {
+  outline: none;
+  border-color: rgba(95, 230, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(95, 230, 255, 0.12);
+}
+
+.sun_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.sun_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.7rem;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(100deg, var(--sun_cyan), var(--sun_violet));
+  color: #04131a;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.sun_btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(95, 230, 255, 0.22);
+}
+
+.sun_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.sun_link {
+  color: var(--sun_cyan);
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(95, 230, 255, 0.4);
+}
+
+.sun_link:hover {
+  border-bottom-color: var(--sun_cyan);
+}
+
+.sun_msg {
+  display: none;
+  margin-top: 1.2rem;
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--sun_line);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.sun_msg.is-visible {
+  display: block;
+  animation: sun_rise 0.35s ease both;
+}
+
+.sun_msg--success {
+  border-color: rgba(80, 220, 160, 0.45);
+  background: rgba(80, 220, 160, 0.1);
+  color: #7cf0bd;
+}
+
+.sun_msg--error {
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(251, 113, 133, 0.1);
+  color: #ffb3bd;
+}
+
+.sun_msg__title {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 650;
+}
+
+.sun_msg__detail {
+  display: block;
+  color: rgba(233, 238, 252, 0.75);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.78rem;
+  word-break: break-all;
+}
+
+.sun_tip {
+  margin: 1.1rem 0 0;
+  color: rgba(148, 158, 184, 0.85);
+  font-size: 0.78rem;
+}
+
 /* 页脚 */
 .sun_footer {
   position: relative;
