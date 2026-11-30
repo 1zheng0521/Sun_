@@ -9,9 +9,9 @@ chcp 65001 >nul
 cd /d "%~dp0"
 title 校园二手交易平台 - 本地服务
 
-set "yuan_port=5173"
-set "yuan_url=http://localhost:%yuan_port%/"
-set "yuan_home=frontend\index.html"
+set "sun_port=5173"
+set "sun_url=http://localhost:%sun_port%/"
+set "sun_home=frontend\index.html"
 
 echo ==========================================
 echo   校园二手交易平台 - 本地运行脚本
@@ -19,8 +19,8 @@ echo   姓名：孙家政    学号：24001011001
 echo ==========================================
 echo.
 
-if not exist "%yuan_home%" (
-    echo [错误] 未找到 %yuan_home%
+if not exist "%sun_home%" (
+    echo [错误] 未找到 %sun_home%
     echo        请把本脚本放在项目根目录后重新运行。
     pause
     exit /b 1
@@ -33,10 +33,10 @@ if errorlevel 1 (
     exit /b 1
 )
 
-netstat -ano | findstr /c:":%yuan_port%" | findstr /c:"LISTENING" >nul
+netstat -ano | findstr /c:":%sun_port%" | findstr /c:"LISTENING" >nul
 if not errorlevel 1 (
-    echo [提示] 端口 %yuan_port% 已有服务在运行，直接打开前端首页。
-    start "" "%yuan_url%"
+    echo [提示] 端口 %sun_port% 已有服务在运行，直接打开前端首页。
+    start "" "%sun_url%"
     exit /b 0
 )
 
@@ -50,11 +50,11 @@ if not exist "node_modules" (
     )
 )
 
-echo [2/2] 启动本地服务：%yuan_url%
+echo [2/2] 启动本地服务：%sun_url%
 echo [提示] 浏览器将在 3 秒后自动打开前端首页，关闭本窗口即停止服务。
 echo.
 
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process '%yuan_url%'"
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process '%sun_url%'"
 
 call npm run dev
 
