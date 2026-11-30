@@ -22,6 +22,7 @@
 │  ├─ fonts/              # iconfont 图标文件（预留）
 │  └─ images/             # 图片资源（预留）
 ├─ package.json
+├─ yuan_run.bat           # 一键启动本地服务并打开首页（UTF-8）
 ├─ .gitignore
 ├─ AGENTS.md              # 项目开发规则
 ├─ yuanlei_prompt.md      # AI 开发指令记录（追加写入）
@@ -29,6 +30,13 @@
 ```
 
 ## 本地运行
+
+**方式一：双击 `yuan_run.bat`**（推荐，Windows）
+
+脚本会自动切换 UTF-8 字符集、检查 Node.js、缺少依赖时自动 `npm install`，
+启动本地服务并在 3 秒后自动打开前端首页；关闭窗口即停止服务。
+
+**方式二：命令行**
 
 ```bash
 npm install        # 安装依赖
