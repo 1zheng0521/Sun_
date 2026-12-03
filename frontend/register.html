@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：注册页（正则校验 + bcrypt 后端加密） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>注册 · 矿石志</title>
+  <link rel="stylesheet" href="css/sun_base.css">
+</head>
+<body class="sun_body" data-sun_tab="profile">
+  <header class="sun_header">
+    <div class="sun_header_inner">
+      <a class="sun_header_back" href="login.html" aria-label="返回登录">
+        <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_left"></use></svg>
+      </a>
+      <span class="sun_header_title">注册新账号</span>
+      <span class="sun_header_action" style="visibility:hidden"></span>
+    </div>
+  </header>
+
+  <main class="sun_main">
+    <div class="sun_about_hero">
+      <h2>加入矿石志</h2>
+      <p class="sun_paragraph">注册后可以收藏喜欢的矿石标本，记录你的学习足迹。用户名需以字母开头，4-20 位字母、数字或下划线。</p>
+    </div>
+
+    <form class="sun_form" id="sun_register_form" novalidate>
+      <div class="sun_field">
+        <label class="sun_field_label" for="sun_reg_username">用户名 <span style="color:var(--sun_red)">*</span></label>
+        <div class="sun_field_box">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_user"></use></svg>
+          <input type="text" id="sun_reg_username" placeholder="字母开头，4-20 位" maxlength="20" autocomplete="username">
+        </div>
+        <div class="sun_field_tip" data-sun_tip="username"></div>
+      </div>
+
+      <div class="sun_field">
+        <label class="sun_field_label" for="sun_reg_nickname">昵称</label>
+        <div class="sun_field_box">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_star"></use></svg>
+          <input type="text" id="sun_reg_nickname" placeholder="选填，默认与用户名相同" maxlength="20">
+        </div>
+        <div class="sun_field_tip" data-sun_tip="nickname"></div>
+      </div>
+
+      <div class="sun_field">
+        <label class="sun_field_label" for="sun_reg_email">邮箱</label>
+        <div class="sun_field_box">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_info"></use></svg>
+          <input type="email" id="sun_reg_email" placeholder="选填，用于找回账号" maxlength="60" autocomplete="email">
+        </div>
+        <div class="sun_field_tip" data-sun_tip="email"></div>
+      </div>
+
+      <div class="sun_field">
+        <label class="sun_field_label" for="sun_reg_password">密码 <span style="color:var(--sun_red)">*</span></label>
+        <div class="sun_field_box">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_shield"></use></svg>
+          <input type="password" id="sun_reg_password" placeholder="6-20 位字符" maxlength="20" autocomplete="new-password">
+        </div>
+        <div class="sun_field_tip" data-sun_tip="password"></div>
+      </div>
+
+      <div class="sun_field">
+        <label class="sun_field_label" for="sun_reg_password2">确认密码 <span style="color:var(--sun_red)">*</span></label>
+        <div class="sun_field_box">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_check"></use></svg>
+          <input type="password" id="sun_reg_password2" placeholder="请再次输入密码" maxlength="20" autocomplete="new-password">
+        </div>
+        <div class="sun_field_tip" data-sun_tip="password2"></div>
+      </div>
+
+      <button type="submit" class="sun_btn sun_btn_block" id="sun_reg_submit">注册</button>
+    </form>
+
+    <div style="text-align:center;margin-top:18px;font-size:12px;color:var(--sun_text_sub)">
+      已有账号？<a href="login.html" style="color:var(--sun_gold)">返回登录</a>
+    </div>
+  </main>
+
+  <footer class="sun_footer">
+    <nav class="sun_footer_links">
+      <a href="index.html">首页</a>
+      <a href="list.html">矿石图鉴</a>
+      <a href="search.html">搜索</a>
+      <a href="login.html">登录</a>
+      <a href="about.html">关于</a>
+      <a href="admin/index.html">后台管理</a>
+    </nav>
+    <div class="sun_footer_note">
+      <strong>矿石志 · 地质矿石科普展示</strong><br>
+      姓名：孙家政 | 学号：24001011001 | 高级网页设计 I 三级项目
+    </div>
+  </footer>
+
+  <nav class="sun_tabbar">
+    <a class="sun_tabbar_item" data-sun_tab_name="home" href="index.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_home"></use></svg>
+      <span>首页</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="list" href="list.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_book"></use></svg>
+      <span>图鉴</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="search" href="search.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+      <span>搜索</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="profile" href="profile.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/sun_api.js"></script>
+  <script src="js/sun_ui.js"></script>
+  <script src="js/sun_register.js"></script>
+</body>
+</html>

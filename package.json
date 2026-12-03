@@ -1,15 +1,19 @@
 {
-  "name": "sun-campus-market",
+  "name": "sun-mineral-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "校园二手交易平台（模仿）| 原生 HTML/CSS/JavaScript + 本地 Node 后台 + Supabase / MySQL",
+  "description": "地质矿石科普展示（移动端）| 原生 HTML/CSS/JavaScript + Express + MySQL",
   "scripts": {
     "dev": "node backend/sun_server.js",
-    "start": "node backend/sun_server.js"
+    "start": "node backend/sun_server.js",
+    "db:init": "node backend/sun_init_db.js"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.58.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "mysql2": "^3.11.5"
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5",
+    "svg-captcha": "^1.4.0"
   }
 }

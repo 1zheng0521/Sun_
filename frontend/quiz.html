@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：矿石知识小测页 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>知识小测 · 矿石志</title>
+  <link rel="stylesheet" href="css/sun_base.css">
+</head>
+<body class="sun_body">
+  <header class="sun_header">
+    <div class="sun_header_inner">
+      <a class="sun_header_back" href="index.html" aria-label="返回首页">
+        <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_left"></use></svg>
+      </a>
+      <span class="sun_header_title">矿石知识小测</span>
+      <span class="sun_header_action" style="visibility:hidden"></span>
+    </div>
+  </header>
+
+  <main class="sun_main">
+    <div class="sun_about_hero">
+      <h2>5 道题，测测你的矿物直觉</h2>
+      <p class="sun_paragraph">题目由接口从矿石数据实时抽取，涵盖莫氏硬度、化学式与代表性产地三个维度，答题即时判分。</p>
+    </div>
+
+    <section class="sun_quiz_card" id="sun_quiz_box">
+      <div class="sun_loading"><span class="sun_spinner"></span>正在出题</div>
+    </section>
+  </main>
+
+  <footer class="sun_footer">
+    <nav class="sun_footer_links">
+      <a href="index.html">首页</a>
+      <a href="list.html">矿石图鉴</a>
+      <a href="search.html">搜索</a>
+      <a href="about.html">关于</a>
+      <a href="profile.html">我的</a>
+      <a href="admin/index.html">后台管理</a>
+    </nav>
+    <div class="sun_footer_note">
+      <strong>矿石志 · 地质矿石科普展示</strong><br>
+      姓名：孙家政 | 学号：24001011001 | 高级网页设计 I 三级项目
+    </div>
+  </footer>
+
+  <nav class="sun_tabbar">
+    <a class="sun_tabbar_item" data-sun_tab_name="home" href="index.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_home"></use></svg>
+      <span>首页</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="list" href="list.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_book"></use></svg>
+      <span>图鉴</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="search" href="search.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+      <span>搜索</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="profile" href="profile.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/sun_api.js"></script>
+  <script src="js/sun_ui.js"></script>
+  <script src="js/sun_quiz.js"></script>
+</body>
+</html>

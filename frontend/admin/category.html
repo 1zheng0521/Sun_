@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：后台分类管理（CRUD） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e13">
+  <title>分类管理 · 矿石志管理端</title>
+  <link rel="stylesheet" href="../css/sun_base.css">
+  <link rel="stylesheet" href="../css/sun_admin.css">
+</head>
+<body class="sun_admin_body">
+  <div class="sun_admin_layout">
+    <aside class="sun_admin_sidebar">
+      <div class="sun_admin_logo">
+        <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_crystal"></use></svg>
+        <div>
+          <span class="sun_admin_logo_text">矿石志</span>
+          <span class="sun_admin_logo_sub">MINERAL ADMIN</span>
+        </div>
+      </div>
+      <nav class="sun_admin_nav">
+        <a class="sun_admin_nav_item" data-sun_nav="index" href="index.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_chart"></use></svg>
+          数据仪表盘
+        </a>
+        <a class="sun_admin_nav_item" data-sun_nav="mineral" href="mineral.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_crystal"></use></svg>
+          矿石管理
+        </a>
+        <a class="sun_admin_nav_item" data-sun_nav="category" href="category.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_layers"></use></svg>
+          分类管理
+        </a>
+        <a class="sun_admin_nav_item" data-sun_nav="user" href="user.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_users"></use></svg>
+          用户管理
+        </a>
+      </nav>
+      <div class="sun_admin_sidebar_foot">
+        姓名：孙家政<br>
+        学号：24001011001<br>
+        <a href="../index.html" style="color:var(--sun_cyan)">← 返回前台</a>
+      </div>
+    </aside>
+
+    <div class="sun_admin_main">
+      <header class="sun_admin_topbar">
+        <div>
+          <div class="sun_admin_topbar_title">分类管理</div>
+          <div class="sun_admin_topbar_sub">分类下仍有矿石时不允许删除</div>
+        </div>
+        <div class="sun_admin_userbox">
+          <img id="sun_admin_user_avatar" src="../images/sun_avatar_default.svg" alt="头像">
+          <span id="sun_admin_user_name">管理员</span>
+          <button type="button" class="sun_btn sun_btn_ghost sun_btn_sm" id="sun_admin_logout">退出登录</button>
+        </div>
+      </header>
+
+      <main class="sun_admin_content">
+        <div class="sun_admin_panel">
+          <div class="sun_admin_toolbar">
+            <div class="sun_field_box">
+              <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_search"></use></svg>
+              <input type="text" id="sun_category_kw" placeholder="按分类名称搜索" maxlength="20">
+            </div>
+            <button type="button" class="sun_btn sun_btn_ghost" id="sun_category_search">搜索</button>
+            <div class="sun_admin_spacer"></div>
+            <button type="button" class="sun_btn" id="sun_category_add">
+              <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_plus"></use></svg>
+              新增分类
+            </button>
+          </div>
+
+          <div class="sun_admin_table_wrap">
+            <table class="sun_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>分类名称</th>
+                  <th>英文代码</th>
+                  <th>图标</th>
+                  <th>排序</th>
+                  <th>矿石数</th>
+                  <th>分类说明</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="sun_category_tbody">
+                <tr><td colspan="9" class="sun_admin_empty">加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sun_admin_pager" id="sun_category_pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="sun_admin_modal" id="sun_category_modal">
+    <div class="sun_admin_modal_box" style="max-width:520px">
+      <div class="sun_admin_modal_head">
+        <span id="sun_category_modal_title">新增分类</span>
+        <button type="button" class="sun_admin_modal_close" data-sun_modal_close aria-label="关闭">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_close"></use></svg>
+        </button>
+      </div>
+      <div class="sun_admin_modal_body">
+        <form class="sun_form" id="sun_category_form">
+          <input type="hidden" id="sun_category_id">
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_category_name">分类名称 *</label>
+            <div class="sun_field_box"><input type="text" id="sun_category_name" maxlength="20" placeholder="如：硅酸盐矿物"></div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_category_code">英文代码 *</label>
+            <div class="sun_field_box"><input type="text" id="sun_category_code" maxlength="20" placeholder="如：silicate"></div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_category_icon">图标</label>
+            <div class="sun_field_box">
+              <select id="sun_category_icon">
+                <option value="sun_icon_crystal">晶体 crystal</option>
+                <option value="sun_icon_layers">层状 layers</option>
+                <option value="sun_icon_hexagon">六方 hexagon</option>
+                <option value="sun_icon_cube">立方 cube</option>
+                <option value="sun_icon_star">宝石 star</option>
+              </select>
+            </div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_category_sort">排序值（越小越靠前）</label>
+            <div class="sun_field_box"><input type="number" id="sun_category_sort" min="0" max="99" placeholder="如 1"></div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_category_desc">分类说明</label>
+            <div class="sun_field_box sun_field_box_textarea">
+              <textarea id="sun_category_desc" maxlength="160" placeholder="一句话说明该分类"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="sun_admin_modal_foot">
+        <button type="button" class="sun_btn sun_btn_ghost sun_btn_sm" data-sun_modal_close>取消</button>
+        <button type="button" class="sun_btn sun_btn_sm" id="sun_category_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/sun_api.js"></script>
+  <script src="../js/sun_ui.js"></script>
+  <script src="../js/admin/sun_admin_common.js"></script>
+  <script src="../js/admin/sun_category.js"></script>
+</body>
+</html>

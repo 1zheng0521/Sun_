@@ -1,0 +1,1684 @@
+/**
+ * 姓名：孙家政 | 学号：24001011001 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash |
+ * 说明：地质矿石科普展示（移动端）全站基础样式：设计变量、页头页脚、底部 Tab、卡片、表单、动效
+ */
+
+/* ==================== 1. 设计变量 ==================== */
+:root {
+  --sun_bg: #0e1116;
+  --sun_bg_deep: #080a0e;
+  --sun_bg_card: #161b24;
+  --sun_bg_card_hover: #1c2330;
+  --sun_bg_elevated: #1f2734;
+  --sun_line: rgba(255, 255, 255, 0.08);
+  --sun_line_strong: rgba(255, 255, 255, 0.16);
+  --sun_text: #e9eef6;
+  --sun_text_sub: #8d9aad;
+  --sun_text_weak: #626f82;
+  --sun_gold: #e8b464;
+  --sun_gold_deep: #c8903d;
+  --sun_cyan: #4fd1c5;
+  --sun_violet: #9d8cf5;
+  --sun_red: #ef6b6b;
+  --sun_green: #5bd18b;
+  --sun_gradient_gold: linear-gradient(135deg, #f3d29b 0%, #e8b464 45%, #b9823a 100%);
+  --sun_gradient_cyan: linear-gradient(135deg, #8ff0e6 0%, #4fd1c5 55%, #2b9d96 100%);
+  --sun_gradient_text: linear-gradient(100deg, #f7e2b8 0%, #e8b464 42%, #4fd1c5 100%);
+  --sun_radius: 16px;
+  --sun_radius_sm: 10px;
+  --sun_radius_lg: 22px;
+  --sun_shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --sun_shadow_soft: 0 6px 18px rgba(0, 0, 0, 0.28);
+  --sun_shell: 430px;
+  --sun_header_h: 56px;
+  --sun_tabbar_h: 58px;
+  --sun_font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==================== 2. 基础重置 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--sun_bg_deep);
+}
+
+body {
+  font-family: var(--sun_font);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--sun_text);
+  background: var(--sun_bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 移动端外壳：375-430px 单列布局 */
+.sun_body {
+  position: relative;
+  width: 100%;
+  max-width: var(--sun_shell);
+  min-height: 100vh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(232, 180, 100, 0.14) 0%, rgba(232, 180, 100, 0) 60%),
+    radial-gradient(90% 50% at 100% 10%, rgba(79, 209, 197, 0.08) 0%, rgba(79, 209, 197, 0) 55%),
+    var(--sun_bg);
+  padding-bottom: calc(var(--sun_tabbar_h) + 18px + env(safe-area-inset-bottom));
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sun_hidden {
+  display: none !important;
+}
+
+/* 本地 SVG 图标 */
+.sun_icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.sun_icon_sm {
+  width: 16px;
+  height: 16px;
+}
+
+.sun_icon_lg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ==================== 3. 页头 ==================== */
+.sun_header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  width: 100%;
+  max-width: var(--sun_shell);
+  margin: 0 auto;
+  height: var(--sun_header_h);
+  background: rgba(14, 17, 22, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.sun_header.sun_header_scrolled {
+  border-bottom-color: var(--sun_line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+.sun_header_inner {
+  height: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sun_brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sun_brand_icon {
+  width: 26px;
+  height: 26px;
+  color: var(--sun_gold);
+}
+
+.sun_brand_text {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: var(--sun_gradient_text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.sun_brand_sub {
+  font-size: 11px;
+  color: var(--sun_text_weak);
+  letter-spacing: 2px;
+  margin-left: -2px;
+}
+
+.sun_header_title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--sun_text);
+  letter-spacing: 0.5px;
+}
+
+.sun_header_action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--sun_text_sub);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--sun_line);
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.sun_header_action:active {
+  transform: scale(0.92);
+  color: var(--sun_gold);
+  background: rgba(232, 180, 100, 0.12);
+}
+
+.sun_header_back {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--sun_text_sub);
+  border: 1px solid var(--sun_line);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.sun_header_back:active {
+  color: var(--sun_gold);
+  border-color: rgba(232, 180, 100, 0.4);
+}
+
+/* ==================== 4. 主体与分区 ==================== */
+.sun_main {
+  position: relative;
+  z-index: 1;
+  padding: 14px 16px 6px;
+}
+
+.sun_main_flat {
+  padding-top: 8px;
+}
+
+.sun_section {
+  margin-bottom: 26px;
+  animation: sun_fade_up 0.5s ease both;
+}
+
+.sun_section_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sun_section_title {
+  position: relative;
+  padding-left: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.sun_section_title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--sun_gradient_gold);
+}
+
+.sun_section_more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--sun_text_sub);
+  transition: color 0.25s ease;
+}
+
+.sun_section_more:active {
+  color: var(--sun_gold);
+}
+
+.sun_section_desc {
+  font-size: 12px;
+  color: var(--sun_text_sub);
+  margin-top: 4px;
+}
+
+/* ==================== 5. 底部 Tab ==================== */
+.sun_tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 80;
+  width: 100%;
+  max-width: var(--sun_shell);
+  display: flex;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(12, 15, 20, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--sun_line);
+}
+
+.sun_tabbar_item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 0;
+  font-size: 10px;
+  color: var(--sun_text_weak);
+  border-radius: var(--sun_radius_sm);
+  transition: color 0.25s ease;
+}
+
+.sun_tabbar_item .sun_icon {
+  width: 21px;
+  height: 21px;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sun_tabbar_item:active .sun_icon {
+  transform: translateY(-2px) scale(1.12);
+}
+
+.sun_tabbar_item.sun_tabbar_active {
+  color: var(--sun_gold);
+}
+
+.sun_tabbar_item.sun_tabbar_active .sun_icon {
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(232, 180, 100, 0.45));
+}
+
+/* ==================== 6. 页脚 ==================== */
+.sun_footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  padding: 20px 16px 24px;
+  border-top: 1px solid var(--sun_line);
+  color: var(--sun_text_weak);
+  font-size: 11px;
+  text-align: center;
+}
+
+.sun_footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-bottom: 12px;
+}
+
+.sun_footer_links a {
+  color: var(--sun_text_sub);
+  font-size: 12px;
+  transition: color 0.25s ease;
+}
+
+.sun_footer_links a:active,
+.sun_footer_links a:hover {
+  color: var(--sun_gold);
+}
+
+.sun_footer_note {
+  line-height: 1.9;
+}
+
+.sun_footer_note strong {
+  color: var(--sun_text_sub);
+  font-weight: 500;
+}
+
+/* ==================== 7. 轮播图 ==================== */
+.sun_carousel {
+  position: relative;
+  border-radius: var(--sun_radius_lg);
+  overflow: hidden;
+  border: 1px solid var(--sun_line);
+  box-shadow: var(--sun_shadow);
+  background: var(--sun_bg_card);
+  animation: sun_fade_up 0.6s ease both;
+}
+
+.sun_carousel_track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.sun_carousel_slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 208px;
+  overflow: hidden;
+}
+
+.sun_carousel_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+}
+
+.sun_carousel_mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 10, 14, 0.05) 0%, rgba(8, 10, 14, 0.35) 45%, rgba(8, 10, 14, 0.92) 100%);
+}
+
+.sun_carousel_info {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+}
+
+.sun_carousel_tag {
+  display: inline-block;
+  padding: 2px 9px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  border-radius: 999px;
+  color: #131720;
+  background: var(--sun_gradient_gold);
+  font-weight: 600;
+}
+
+.sun_carousel_title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.sun_carousel_desc {
+  font-size: 12px;
+  color: rgba(233, 238, 246, 0.78);
+  margin-top: 2px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.sun_carousel_dots {
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  display: flex;
+  gap: 6px;
+}
+
+.sun_carousel_dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: width 0.35s ease, background 0.35s ease;
+}
+
+.sun_carousel_dot.sun_carousel_dot_active {
+  width: 18px;
+  background: var(--sun_gold);
+  animation: sun_breath 1.8s ease-in-out infinite;
+}
+
+/* ==================== 8. 搜索入口 ==================== */
+.sun_search_entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  color: var(--sun_text_weak);
+  font-size: 13px;
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
+}
+
+.sun_search_entry:active {
+  transform: scale(0.985);
+  border-color: rgba(232, 180, 100, 0.42);
+  color: var(--sun_gold);
+}
+
+/* ==================== 9. 分类快捷入口 ==================== */
+.sun_cat_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.sun_cat_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 10px;
+  border-radius: var(--sun_radius);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid var(--sun_line);
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.sun_cat_item:active {
+  transform: translateY(-3px);
+  border-color: rgba(232, 180, 100, 0.4);
+}
+
+.sun_cat_icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--sun_gold);
+  background: radial-gradient(circle at 30% 25%, rgba(232, 180, 100, 0.28), rgba(232, 180, 100, 0.05));
+  border: 1px solid rgba(232, 180, 100, 0.18);
+}
+
+.sun_cat_icon .sun_icon {
+  width: 20px;
+  height: 20px;
+}
+
+.sun_cat_name {
+  font-size: 11px;
+  color: var(--sun_text_sub);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.sun_cat_count {
+  font-size: 10px;
+  color: var(--sun_text_weak);
+}
+
+/* ==================== 10. 矿石卡片 ==================== */
+.sun_mineral_list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sun_mineral_card {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--sun_radius);
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.sun_mineral_card:active,
+.sun_mineral_card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 180, 100, 0.32);
+  background: var(--sun_bg_card_hover);
+  box-shadow: var(--sun_shadow_soft);
+}
+
+.sun_mineral_thumb {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 92px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0a0d12;
+}
+
+.sun_mineral_thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sun_mineral_thumb_tag {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  border-radius: 999px;
+  color: var(--sun_gold);
+  background: rgba(10, 13, 18, 0.82);
+  border: 1px solid rgba(232, 180, 100, 0.28);
+}
+
+.sun_mineral_body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sun_mineral_head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sun_mineral_name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sun_text);
+}
+
+.sun_mineral_en {
+  font-size: 11px;
+  color: var(--sun_text_weak);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sun_mineral_summary {
+  font-size: 12px;
+  color: var(--sun_text_sub);
+  line-height: 1.5;
+  margin: 4px 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sun_mineral_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sun_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  font-size: 10px;
+  color: var(--sun_text_sub);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--sun_line);
+}
+
+.sun_chip_gold {
+  color: var(--sun_gold);
+  background: rgba(232, 180, 100, 0.1);
+  border-color: rgba(232, 180, 100, 0.24);
+}
+
+.sun_chip_cyan {
+  color: var(--sun_cyan);
+  background: rgba(79, 209, 197, 0.1);
+  border-color: rgba(79, 209, 197, 0.22);
+}
+
+/* ==================== 11. 选项卡 / 筛选 ==================== */
+.sun_tabs {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sun_tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sun_tab {
+  flex: none;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--sun_text_sub);
+  border-radius: 999px;
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  transition: color 0.28s ease, background 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+.sun_tab:active {
+  transform: scale(0.95);
+}
+
+.sun_tab.sun_tab_active {
+  color: #131720;
+  font-weight: 600;
+  background: var(--sun_gradient_gold);
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(232, 180, 100, 0.22);
+}
+
+/* ==================== 12. 按钮 ==================== */
+.sun_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: #131720;
+  background: var(--sun_gradient_gold);
+  box-shadow: 0 8px 20px rgba(232, 180, 100, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.sun_btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 12px rgba(232, 180, 100, 0.18);
+}
+
+.sun_btn_block {
+  width: 100%;
+}
+
+.sun_btn_ghost {
+  color: var(--sun_text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--sun_line_strong);
+  box-shadow: none;
+}
+
+.sun_btn_ghost:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sun_btn_sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.sun_btn[disabled] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ==================== 13. 表单 ==================== */
+.sun_form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sun_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sun_field_label {
+  font-size: 12px;
+  color: var(--sun_text_sub);
+  padding-left: 2px;
+}
+
+.sun_field_box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+}
+
+.sun_field_box:focus-within {
+  border-color: rgba(232, 180, 100, 0.5);
+  background: var(--sun_bg_card_hover);
+  box-shadow: 0 0 0 3px rgba(232, 180, 100, 0.1);
+}
+
+.sun_field_box .sun_icon {
+  color: var(--sun_text_weak);
+}
+
+.sun_field_box input,
+.sun_field_box select,
+.sun_field_box textarea {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 14px;
+  color: var(--sun_text);
+  background: transparent;
+}
+
+.sun_field_box input::placeholder,
+.sun_field_box textarea::placeholder {
+  color: var(--sun_text_weak);
+}
+
+.sun_field_box.sun_field_error {
+  border-color: rgba(239, 107, 107, 0.62);
+  box-shadow: 0 0 0 3px rgba(239, 107, 107, 0.1);
+}
+
+.sun_field_tip {
+  min-height: 16px;
+  font-size: 11px;
+  color: var(--sun_red);
+  padding-left: 2px;
+}
+
+.sun_field_box_textarea {
+  height: auto;
+  align-items: flex-start;
+  padding: 10px 14px;
+}
+
+.sun_field_box_textarea textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.sun_captcha_img {
+  height: 38px;
+  width: 96px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #101a2e;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sun_captcha_img svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 14. 提示 / 空状态 / 加载 ==================== */
+.sun_toast_wrap {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.sun_toast {
+  max-width: 260px;
+  padding: 10px 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--sun_text);
+  border-radius: 12px;
+  background: rgba(28, 35, 48, 0.96);
+  border: 1px solid var(--sun_line_strong);
+  box-shadow: var(--sun_shadow);
+  animation: sun_toast_in 0.28s ease both;
+}
+
+.sun_toast_success {
+  border-color: rgba(91, 209, 139, 0.5);
+  color: #bdf0d1;
+}
+
+.sun_toast_error {
+  border-color: rgba(239, 107, 107, 0.5);
+  color: #ffc9c9;
+}
+
+.sun_empty {
+  padding: 42px 0;
+  text-align: center;
+  color: var(--sun_text_weak);
+  font-size: 13px;
+}
+
+.sun_empty .sun_icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  color: rgba(232, 180, 100, 0.35);
+}
+
+.sun_loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 0;
+  font-size: 12px;
+  color: var(--sun_text_weak);
+}
+
+.sun_spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 180, 100, 0.22);
+  border-top-color: var(--sun_gold);
+  animation: sun_spin 0.8s linear infinite;
+}
+
+.sun_skeleton {
+  height: 112px;
+  border-radius: var(--sun_radius);
+  background: linear-gradient(100deg, #161b24 20%, #1e2531 40%, #161b24 60%);
+  background-size: 220% 100%;
+  animation: sun_shimmer 1.4s ease-in-out infinite;
+}
+
+/* ==================== 15. 返回顶部 / 全局背景 ==================== */
+.sun_canvas_bg {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 0;
+  width: 100%;
+  max-width: var(--sun_shell);
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.sun_backtop {
+  position: fixed;
+  right: calc(50% - var(--sun_shell) / 2 + 16px);
+  bottom: calc(var(--sun_tabbar_h) + 20px + env(safe-area-inset-bottom));
+  z-index: 70;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--sun_gold);
+  background: rgba(22, 27, 36, 0.92);
+  border: 1px solid rgba(232, 180, 100, 0.32);
+  box-shadow: var(--sun_shadow_soft);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sun_backtop.sun_backtop_show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (max-width: 440px) {
+  .sun_backtop {
+    right: 16px;
+  }
+}
+
+/* ==================== 16. 详情页 ==================== */
+.sun_detail_hero {
+  position: relative;
+  margin: 0 -16px 18px;
+  height: 260px;
+  overflow: hidden;
+  background: #0a0d12;
+}
+
+.sun_detail_hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: sun_zoom_in 1.2s ease both;
+}
+
+.sun_detail_hero_mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 17, 22, 0.1) 0%, rgba(14, 17, 22, 0.15) 40%, rgba(14, 17, 22, 0.96) 100%);
+}
+
+.sun_detail_hero_info {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+}
+
+.sun_detail_name {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sun_detail_en {
+  font-size: 12px;
+  color: var(--sun_text_sub);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sun_detail_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sun_panel {
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: var(--sun_radius);
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+}
+
+.sun_panel_title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sun_text);
+}
+
+.sun_panel_title .sun_icon {
+  width: 17px;
+  height: 17px;
+  color: var(--sun_gold);
+}
+
+.sun_attr_grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sun_attr_item {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--sun_line);
+}
+
+.sun_attr_key {
+  font-size: 10px;
+  color: var(--sun_text_weak);
+  letter-spacing: 0.5px;
+}
+
+.sun_attr_value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sun_text);
+  word-break: break-all;
+}
+
+.sun_attr_value_gold {
+  color: var(--sun_gold);
+}
+
+.sun_paragraph {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--sun_text_sub);
+  text-align: justify;
+}
+
+.sun_detail_actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sun_fav_btn.sun_fav_active {
+  color: var(--sun_gold);
+  border-color: rgba(232, 180, 100, 0.5);
+  background: rgba(232, 180, 100, 0.1);
+}
+
+.sun_fav_btn.sun_fav_active .sun_icon {
+  fill: rgba(232, 180, 100, 0.85);
+}
+
+/* ==================== 17. AI 问答 ==================== */
+.sun_ai_hint {
+  font-size: 11px;
+  color: var(--sun_text_weak);
+  margin-bottom: 10px;
+}
+
+.sun_ai_chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.sun_bubble {
+  max-width: 86%;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: sun_fade_up 0.35s ease both;
+}
+
+.sun_bubble_ai {
+  align-self: flex-start;
+  color: var(--sun_text);
+  background: linear-gradient(150deg, rgba(79, 209, 197, 0.16), rgba(79, 209, 197, 0.05));
+  border: 1px solid rgba(79, 209, 197, 0.24);
+  border-bottom-left-radius: 4px;
+}
+
+.sun_bubble_user {
+  align-self: flex-end;
+  color: #1b1408;
+  background: var(--sun_gradient_gold);
+  border-bottom-right-radius: 4px;
+}
+
+.sun_ai_quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+
+.sun_ai_quick_item {
+  padding: 4px 11px;
+  font-size: 11px;
+  color: var(--sun_cyan);
+  border-radius: 999px;
+  background: rgba(79, 209, 197, 0.08);
+  border: 1px solid rgba(79, 209, 197, 0.24);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.sun_ai_quick_item:active {
+  transform: scale(0.95);
+  background: rgba(79, 209, 197, 0.18);
+}
+
+.sun_ai_input_row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sun_ai_input_row .sun_field_box {
+  flex: 1;
+  height: 42px;
+}
+
+.sun_ai_send {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #131720;
+  background: var(--sun_gradient_cyan);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.sun_ai_send:active {
+  transform: scale(0.92);
+}
+
+.sun_ai_send[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.sun_ai_mode {
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--sun_text_weak);
+  text-align: right;
+}
+
+/* ==================== 18. 搜索页 ==================== */
+.sun_search_bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sun_search_bar .sun_field_box {
+  flex: 1;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.sun_history_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--sun_text_sub);
+}
+
+.sun_history_clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--sun_text_weak);
+}
+
+.sun_history_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sun_history_item {
+  padding: 5px 13px;
+  font-size: 12px;
+  color: var(--sun_text_sub);
+  border-radius: 999px;
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.sun_history_item:active {
+  color: var(--sun_gold);
+  border-color: rgba(232, 180, 100, 0.4);
+}
+
+/* ==================== 19. 我的页 ==================== */
+.sun_profile_head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+  margin-bottom: 16px;
+  border-radius: var(--sun_radius_lg);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(232, 180, 100, 0.22) 0%, rgba(232, 180, 100, 0) 55%),
+    radial-gradient(100% 100% at 100% 100%, rgba(79, 209, 197, 0.18) 0%, rgba(79, 209, 197, 0) 60%),
+    var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  box-shadow: var(--sun_shadow_soft);
+}
+
+.sun_avatar {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(232, 180, 100, 0.45);
+  box-shadow: 0 0 0 4px rgba(232, 180, 100, 0.08);
+  background: #101722;
+}
+
+.sun_avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sun_profile_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sun_profile_name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.sun_profile_sub {
+  font-size: 12px;
+  color: var(--sun_text_sub);
+  margin-top: 2px;
+}
+
+.sun_profile_stat {
+  display: flex;
+  gap: 22px;
+  margin-top: 10px;
+}
+
+.sun_profile_stat_num {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--sun_gold);
+  font-family: "DIN Alternate", var(--sun_font);
+}
+
+.sun_profile_stat_label {
+  font-size: 10px;
+  color: var(--sun_text_weak);
+}
+
+.sun_menu {
+  border-radius: var(--sun_radius);
+  overflow: hidden;
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  margin-bottom: 16px;
+}
+
+.sun_menu_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--sun_text);
+  border-bottom: 1px solid var(--sun_line);
+  transition: background 0.25s ease;
+}
+
+.sun_menu_item:last-child {
+  border-bottom: none;
+}
+
+.sun_menu_item:active {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.sun_menu_item .sun_icon {
+  color: var(--sun_gold);
+  width: 19px;
+  height: 19px;
+}
+
+.sun_menu_arrow {
+  margin-left: auto;
+  color: var(--sun_text_weak);
+  width: 16px;
+  height: 16px;
+}
+
+.sun_menu_badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: var(--sun_cyan);
+  background: rgba(79, 209, 197, 0.1);
+  border: 1px solid rgba(79, 209, 197, 0.24);
+}
+
+.sun_menu_item .sun_menu_badge + .sun_menu_arrow {
+  margin-left: 6px;
+}
+
+/* ==================== 20. 小测页 ==================== */
+.sun_quiz_card {
+  padding: 18px;
+  border-radius: var(--sun_radius_lg);
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  box-shadow: var(--sun_shadow_soft);
+}
+
+.sun_quiz_progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--sun_text_sub);
+  margin-bottom: 10px;
+}
+
+.sun_quiz_bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.sun_quiz_bar_inner {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--sun_gradient_gold);
+  transition: width 0.4s ease;
+}
+
+.sun_quiz_question {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.sun_quiz_options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sun_quiz_option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--sun_text);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--sun_line);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.sun_quiz_option:active {
+  transform: scale(0.99);
+}
+
+.sun_quiz_option_index {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  border-radius: 50%;
+  color: var(--sun_text_sub);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sun_quiz_option.sun_quiz_right {
+  border-color: rgba(91, 209, 139, 0.6);
+  background: rgba(91, 209, 139, 0.12);
+}
+
+.sun_quiz_option.sun_quiz_right .sun_quiz_option_index {
+  color: #0f2216;
+  background: var(--sun_green);
+}
+
+.sun_quiz_option.sun_quiz_wrong {
+  border-color: rgba(239, 107, 107, 0.6);
+  background: rgba(239, 107, 107, 0.12);
+}
+
+.sun_quiz_option.sun_quiz_wrong .sun_quiz_option_index {
+  color: #2a0f0f;
+  background: var(--sun_red);
+}
+
+.sun_quiz_result {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.sun_quiz_score {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  background: var(--sun_gradient_text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sun_quiz_score small {
+  font-size: 15px;
+  color: var(--sun_text_sub);
+  -webkit-text-fill-color: var(--sun_text_sub);
+}
+
+.sun_quiz_best {
+  margin: 8px 0 18px;
+  font-size: 12px;
+  color: var(--sun_text_sub);
+}
+
+/* ==================== 21. 关于页 ==================== */
+.sun_about_hero {
+  padding: 22px 18px;
+  margin-bottom: 18px;
+  border-radius: var(--sun_radius_lg);
+  background:
+    radial-gradient(100% 100% at 100% 0%, rgba(79, 209, 197, 0.16) 0%, rgba(79, 209, 197, 0) 60%),
+    linear-gradient(160deg, #1a2230 0%, #12171f 100%);
+  border: 1px solid var(--sun_line);
+}
+
+.sun_about_hero h2 {
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  background: var(--sun_gradient_text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sun_mohs_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.sun_mohs_table th,
+.sun_mohs_table td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--sun_line);
+}
+
+.sun_mohs_table th {
+  font-weight: 600;
+  color: var(--sun_gold);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.sun_mohs_table td {
+  color: var(--sun_text_sub);
+}
+
+.sun_mohs_table tr:last-child td {
+  border-bottom: none;
+}
+
+.sun_mohs_bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sun_gradient_gold);
+}
+
+/* ==================== 22. 动效 ==================== */
+@keyframes sun_fade_up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sun_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sun_shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -40% 0;
+  }
+}
+
+@keyframes sun_breath {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(232, 180, 100, 0.4);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 5px rgba(232, 180, 100, 0);
+  }
+}
+
+@keyframes sun_toast_in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sun_zoom_in {
+  from {
+    transform: scale(1.12);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sun_float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== 23. 分页 ==================== */
+.sun_pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 0 4px;
+  font-size: 12px;
+  color: var(--sun_text_sub);
+}
+
+.sun_pager_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--sun_text_sub);
+  background: var(--sun_bg_card);
+  border: 1px solid var(--sun_line);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.sun_pager_btn:active {
+  color: var(--sun_gold);
+  border-color: rgba(232, 180, 100, 0.4);
+}
+
+.sun_pager_btn[disabled] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.sun_pager_info span {
+  color: var(--sun_gold);
+  font-weight: 600;
+}

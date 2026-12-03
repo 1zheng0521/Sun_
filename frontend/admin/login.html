@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：后台登录页 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e13">
+  <title>后台登录 · 矿石志管理端</title>
+  <link rel="stylesheet" href="../css/sun_base.css">
+  <link rel="stylesheet" href="../css/sun_admin.css">
+</head>
+<body class="sun_admin_body">
+  <div class="sun_admin_login_wrap">
+    <div class="sun_admin_login_card">
+      <div class="sun_admin_login_logo">
+        <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_shield"></use></svg>
+        <span class="sun_admin_login_title">矿石志管理端</span>
+      </div>
+      <p class="sun_admin_login_desc">地质矿石科普展示 · 后台管理系统</p>
+
+      <form class="sun_form" id="sun_admin_login_form" novalidate>
+        <div class="sun_field">
+          <label class="sun_field_label" for="sun_admin_username">管理员账号</label>
+          <div class="sun_field_box">
+            <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_user"></use></svg>
+            <input type="text" id="sun_admin_username" placeholder="请输入管理员用户名" autocomplete="username" maxlength="20">
+          </div>
+        </div>
+
+        <div class="sun_field">
+          <label class="sun_field_label" for="sun_admin_password">密码</label>
+          <div class="sun_field_box">
+            <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_shield"></use></svg>
+            <input type="password" id="sun_admin_password" placeholder="请输入密码" autocomplete="current-password" maxlength="20">
+          </div>
+        </div>
+
+        <div class="sun_field">
+          <label class="sun_field_label" for="sun_admin_captcha">图形验证码</label>
+          <div class="sun_field_box">
+            <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_eye"></use></svg>
+            <input type="text" id="sun_admin_captcha" placeholder="4 位字符" maxlength="4" autocomplete="off">
+            <span class="sun_captcha_img" id="sun_admin_captcha_img" title="点击刷新验证码"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="sun_btn sun_btn_block" id="sun_admin_login_submit" style="margin-top:6px">登录管理端</button>
+      </form>
+
+      <div class="sun_admin_login_foot">
+        测试管理员：admin / 123456<br>
+        <a href="../index.html">← 返回前台首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/sun_api.js"></script>
+  <script src="../js/sun_ui.js"></script>
+  <script src="../js/admin/sun_admin_login.js"></script>
+</body>
+</html>

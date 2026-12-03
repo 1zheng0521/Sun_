@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：关键词搜索页 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>搜索 · 矿石志</title>
+  <link rel="stylesheet" href="css/sun_base.css">
+</head>
+<body class="sun_body" data-sun_tab="search">
+  <header class="sun_header">
+    <div class="sun_header_inner">
+      <a class="sun_brand" href="index.html">
+        <svg class="sun_icon sun_brand_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_crystal"></use></svg>
+        <span class="sun_brand_text">矿石志</span>
+      </a>
+      <span class="sun_header_title">搜索</span>
+      <span class="sun_header_action" style="visibility:hidden"></span>
+    </div>
+  </header>
+
+  <main class="sun_main">
+    <div class="sun_search_bar">
+      <div class="sun_field_box">
+        <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+        <input type="search" id="sun_search_input" placeholder="输入矿石名称 / 化学式 / 产地" maxlength="30" autocomplete="off">
+      </div>
+      <button type="button" class="sun_btn sun_btn_sm" id="sun_search_btn">搜索</button>
+    </div>
+
+    <section class="sun_section" id="sun_search_history_section">
+      <div class="sun_history_head">
+        <span>搜索历史</span>
+        <button type="button" class="sun_history_clear" id="sun_search_clear">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_trash"></use></svg>
+          清空
+        </button>
+      </div>
+      <div class="sun_history_list" id="sun_search_history"></div>
+    </section>
+
+    <section class="sun_section" id="sun_search_hot_section">
+      <div class="sun_history_head"><span>热门关键词</span></div>
+      <div class="sun_history_list" id="sun_search_hot"></div>
+    </section>
+
+    <section class="sun_section">
+      <div class="sun_section_head">
+        <h2 class="sun_section_title">搜索结果</h2>
+        <span class="sun_section_more" id="sun_search_count"></span>
+      </div>
+      <div class="sun_mineral_list" id="sun_search_box">
+        <div class="sun_empty">
+          <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+          <p>输入关键词，检索已收录的矿石标本</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sun_footer">
+    <nav class="sun_footer_links">
+      <a href="index.html">首页</a>
+      <a href="list.html">矿石图鉴</a>
+      <a href="search.html">搜索</a>
+      <a href="quiz.html">知识小测</a>
+      <a href="about.html">关于</a>
+      <a href="profile.html">我的</a>
+      <a href="admin/index.html">后台管理</a>
+    </nav>
+    <div class="sun_footer_note">
+      <strong>矿石志 · 地质矿石科普展示</strong><br>
+      姓名：孙家政 | 学号：24001011001 | 高级网页设计 I 三级项目
+    </div>
+  </footer>
+
+  <nav class="sun_tabbar">
+    <a class="sun_tabbar_item" data-sun_tab_name="home" href="index.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_home"></use></svg>
+      <span>首页</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="list" href="list.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_book"></use></svg>
+      <span>图鉴</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="search" href="search.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+      <span>搜索</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="profile" href="profile.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/sun_api.js"></script>
+  <script src="js/sun_ui.js"></script>
+  <script src="js/sun_search.js"></script>
+</body>
+</html>

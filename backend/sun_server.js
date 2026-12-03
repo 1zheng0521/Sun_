@@ -1,85 +1,73 @@
 /**
  * 姓名：孙家政 | 学号：24001011001 |
- * 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash |
- * 说明：本地后台服务（Express）。托管 frontend 静态页面，并提供 MySQL 连接测试接口。
- *      浏览器无法直连 MySQL，故由本服务代为建立连接，变量命名以 sun_ 开头。
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash |
+ * 说明：服务入口。托管 frontend 静态资源，挂载前台 / 用户 / 后台 / AI 路由。
  */
 "use strict";
 
+require("dotenv").config();
 const path = require("path");
 const express = require("express");
-const mysql = require("mysql2/promise");
+
+const { sun_pool } = require("./sun_db");
+const sun_public_router = require("./sun_routes/sun_public");
+const sun_user_router = require("./sun_routes/sun_user");
+const sun_admin_router = require("./sun_routes/sun_admin");
+const sun_ai_router = require("./sun_routes/sun_ai");
 
 const sun_app = express();
 const sun_port = Number(process.env.PORT || 5173);
-const sun_mysql_host = process.env.MYSQL_HOST || "127.0.0.1";
-const sun_mysql_port = Number(process.env.MYSQL_PORT || 3306);
 
-sun_app.use(express.json());
-sun_app.use(express.static(path.join(__dirname, "..", "frontend")));
+sun_app.use(express.json({ limit: "1mb" }));
+sun_app.use(express.urlencoded({ extended: false }));
 
-// 数据库连接测试：POST /api/sun_database_connect
-sun_app.post("/api/sun_database_connect", async (req, res) => {
-  const sun_body = req.body || {};
-  const sun_user = typeof sun_body.user === "string" ? sun_body.user.trim() : "";
-  const sun_password = typeof sun_body.password === "string" ? sun_body.password : "";
-
-  if (!sun_user || !sun_password) {
-    console.warn("[sun_server] 连接请求缺少用户名或密码");
-    res.status(400).json({ ok: false, message: "请输入用户名和密码" });
-    return;
-  }
-
-  let sun_connection = null;
-
-  try {
-    sun_connection = await mysql.createConnection({
-      host: sun_mysql_host,
-      port: sun_mysql_port,
-      user: sun_user,
-      password: sun_password,
-      connectTimeout: 5000,
-      // MySQL 8 默认使用 caching_sha2_password，本地明文连接需允许获取服务端公钥，
-      // 否则首次完整认证会直接报 PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED，掩盖真正的密码错误
-      allowPublicKeyRetrieval: true
-    });
-
-    const sun_rows = await sun_connection.query("SELECT VERSION() AS version, DATABASE() AS db");
-    const sun_info = sun_rows[0][0];
-
-    console.log(
-      `[sun_server] MySQL 连接成功 | 用户：${sun_user} | 地址：${sun_mysql_host}:${sun_mysql_port} | 版本：${sun_info.version}`
-    );
-
-    res.json({
-      ok: true,
-      message: "数据库连接成功",
-      user: sun_user,
-      host: sun_mysql_host,
-      port: sun_mysql_port,
-      version: sun_info.version,
-      database: sun_info.db
-    });
-  } catch (sun_error) {
-    console.error(`[sun_server] MySQL 连接失败 | 用户：${sun_user} | ${sun_error.code} ${sun_error.message}`);
-
-    res.json({
-      ok: false,
-      message: `数据库连接失败：${sun_error.code ? sun_error.code + " " : ""}${sun_error.message}`,
-      code: sun_error.code || ""
-    });
-  } finally {
-    if (sun_connection) {
-      await sun_connection.end().catch(function () {});
-    }
-  }
+// 请求日志
+sun_app.use(function (req, res, next) {
+  console.log(`[sun_server] ${req.method} ${req.originalUrl}`);
+  next();
 });
 
-sun_app.listen(sun_port, function () {
+sun_app.use("/api", sun_public_router);
+sun_app.use("/api", sun_user_router);
+sun_app.use("/api/admin", sun_admin_router);
+sun_app.use("/api", sun_ai_router);
+
+sun_app.use(
+  express.static(path.join(__dirname, "..", "frontend"), {
+    extensions: ["html"],
+    setHeaders: function (res) {
+      res.setHeader("Cache-Control", "no-store");
+    }
+  })
+);
+
+// 404 与错误兜底
+sun_app.use(function (req, res) {
+  if (req.originalUrl.indexOf("/api/") === 0) {
+    res.json({ code: 404, message: "接口不存在", data: null });
+    return;
+  }
+  res.status(404).sendFile(path.join(__dirname, "..", "frontend", "404.html"), function () {
+    res.status(404).type("text/plain; charset=utf-8").send("404 页面不存在");
+  });
+});
+
+sun_app.use(function (sun_error, req, res, next) {
+  console.error("[sun_server] 未捕获异常：", sun_error.message);
+  res.json({ code: 500, message: "服务异常：" + sun_error.message, data: null });
+});
+
+sun_app.listen(sun_port, async function () {
   console.log("======================================================");
-  console.log("  校园二手交易平台 - 本地服务已启动");
-  console.log(`  页面地址：http://localhost:${sun_port}/`);
-  console.log(`  MySQL  ：${sun_mysql_host}:${sun_mysql_port}`);
+  console.log("  地质矿石科普展示（移动端） - 本地服务已启动");
+  console.log(`  前台地址：http://localhost:${sun_port}/`);
+  console.log(`  后台地址：http://localhost:${sun_port}/admin/index.html`);
   console.log("  关闭本窗口即停止服务");
   console.log("======================================================");
+  try {
+    const [sun_rows] = await sun_pool.query("SELECT COUNT(*) AS total FROM sun_mineral");
+    console.log("[sun_server] MySQL 连接成功，矿石数据 " + sun_rows[0].total + " 条");
+  } catch (sun_error) {
+    console.error("[sun_server] MySQL 连接失败：" + sun_error.message);
+  }
 });

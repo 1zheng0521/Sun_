@@ -1,92 +1,184 @@
 <!DOCTYPE html>
-<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：首页 -->
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="校园二手交易平台 - 孙家政 24001011001 - 原生 HTML/CSS/JavaScript + Supabase" />
-    <title>校园二手交易平台 | 孙家政 24001011001</title>
-    <link rel="stylesheet" href="css/sun_style.css" />
-  </head>
-  <body>
-    <canvas id="sun_canvas" class="sun_canvas" aria-hidden="true"></canvas>
-    <div class="sun_halo" aria-hidden="true"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <meta name="description" content="地质矿石科普展示：矿物图鉴、属性速查与 AI 讲解">
+  <title>矿石志 · 地质矿石科普展示</title>
+  <link rel="stylesheet" href="css/sun_base.css">
+</head>
+<body class="sun_body" data-sun_tab="home">
+  <canvas id="sun_particle_canvas" class="sun_canvas_bg"></canvas>
 
-    <main class="sun_shell">
-      <header class="sun_hero">
-        <p class="sun_eyebrow">Web 前端课程设计</p>
-        <h1 class="sun_title">校园二手交易平台</h1>
-        <p class="sun_lead">
-          面向在校学生的闲置物品发布与交易站点，采用原生 HTML / CSS / JavaScript 构建前端，
-          数据与鉴权由 Supabase 提供。
-        </p>
+  <header class="sun_header">
+    <div class="sun_header_inner">
+      <a class="sun_brand" href="index.html">
+        <svg class="sun_icon sun_brand_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_crystal"></use></svg>
+        <span class="sun_brand_text">矿石志</span>
+        <span class="sun_brand_sub">MINERAL</span>
+      </a>
+      <span class="sun_header_title"></span>
+      <a class="sun_header_action" href="search.html" aria-label="搜索">
+        <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+      </a>
+    </div>
+  </header>
 
-        <ul class="sun_meta">
-          <li class="sun_meta__item">
-            <span class="sun_meta__label">姓名</span>
-            <span class="sun_meta__value sun_meta__value--accent">孙家政</span>
-          </li>
-          <li class="sun_meta__item">
-            <span class="sun_meta__label">学号</span>
-            <span class="sun_meta__value">24001011001</span>
-          </li>
-          <li class="sun_meta__item">
-            <span class="sun_meta__label">项目名称</span>
-            <span class="sun_meta__value">校园二手交易平台</span>
-          </li>
-          <li class="sun_meta__item">
-            <span class="sun_meta__label">项目类别</span>
-            <span class="sun_meta__value">模仿</span>
-          </li>
-        </ul>
-      </header>
+  <main class="sun_main">
+    <a class="sun_search_entry" href="search.html">
+      <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+      <span>搜索矿石名称、化学式或产地</span>
+    </a>
 
-      <section class="sun_nav" aria-labelledby="sun_nav_title">
-        <div class="sun_nav__head">
-          <h2 class="sun_nav__title" id="sun_nav_title">页面导航</h2>
-          <p class="sun_nav__hint">已完成页面的入口，持续更新</p>
+    <!-- 轮播图 -->
+    <section class="sun_section">
+      <div class="sun_carousel" id="sun_home_carousel">
+        <div class="sun_carousel_track">
+          <a class="sun_carousel_slide" href="detail.html?id=8">
+            <img class="sun_carousel_img" src="images/sun_mineral_08.svg" alt="自然金">
+            <span class="sun_carousel_mask"></span>
+            <div class="sun_carousel_info">
+              <span class="sun_carousel_tag">本周精选</span>
+              <h2 class="sun_carousel_title">自然金</h2>
+              <p class="sun_carousel_desc">化学性质最稳定的贵金属单质，密度高达 19.30 g/cm³</p>
+            </div>
+          </a>
+          <a class="sun_carousel_slide" href="detail.html?id=20">
+            <img class="sun_carousel_img" src="images/sun_mineral_20.svg" alt="刚玉">
+            <span class="sun_carousel_mask"></span>
+            <div class="sun_carousel_info">
+              <span class="sun_carousel_tag">硬度之最</span>
+              <h2 class="sun_carousel_title">刚玉</h2>
+              <p class="sun_carousel_desc">莫氏硬度 9，红宝石与蓝宝石的原石</p>
+            </div>
+          </a>
+          <a class="sun_carousel_slide" href="detail.html?id=6">
+            <img class="sun_carousel_img" src="images/sun_mineral_06.svg" alt="萤石">
+            <span class="sun_carousel_mask"></span>
+            <div class="sun_carousel_info">
+              <span class="sun_carousel_tag">荧光之美</span>
+              <h2 class="sun_carousel_title">萤石</h2>
+              <p class="sun_carousel_desc">紫外光下发出蓝紫色荧光，“荧光”一词的由来</p>
+            </div>
+          </a>
         </div>
+        <div class="sun_carousel_dots"></div>
+      </div>
+    </section>
 
-        <div class="sun_grid">
-          <a class="sun_card sun_card--current" href="index.html" aria-current="page">
-            <span class="sun_card__top">
-              <span class="sun_card__index">01</span>
-              <span class="sun_card__badge">当前页</span>
-            </span>
-            <span class="sun_card__name">首页</span>
-            <span class="sun_card__desc">项目概览、署名信息与全部页面导航</span>
-            <span class="sun_card__arrow">进入页面</span>
-          </a>
+    <!-- 分类快捷入口 -->
+    <section class="sun_section">
+      <div class="sun_section_head">
+        <h2 class="sun_section_title">矿物分类</h2>
+        <a class="sun_section_more" href="list.html">
+          全部图鉴
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_right"></use></svg>
+        </a>
+      </div>
+      <div class="sun_cat_grid" id="sun_home_category"></div>
+    </section>
 
-          <a class="sun_card" href="database.html">
-            <span class="sun_card__top">
-              <span class="sun_card__index">02</span>
-              <span class="sun_card__badge sun_card__badge--muted">MySQL</span>
-            </span>
-            <span class="sun_card__name">数据库连接</span>
-            <span class="sun_card__desc">输入用户名与密码连接数据库，带成功 / 失败提示</span>
-            <span class="sun_card__arrow">进入页面</span>
-          </a>
+    <!-- 热门矿石 -->
+    <section class="sun_section">
+      <div class="sun_section_head">
+        <h2 class="sun_section_title">热门矿石</h2>
+        <a class="sun_section_more" href="list.html">
+          查看更多
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_right"></use></svg>
+        </a>
+      </div>
+      <div class="sun_mineral_list" id="sun_home_hot"></div>
+    </section>
 
-          <div class="sun_card sun_card--pending">
-            <span class="sun_card__top">
-              <span class="sun_card__index">03</span>
-              <span class="sun_card__badge sun_card__badge--muted">待开发</span>
-            </span>
-            <span class="sun_card__name">更多页面</span>
-            <span class="sun_card__desc">新增列表、详情等页面后，会在此处追加超链接入口</span>
+    <!-- 最新收录 -->
+    <section class="sun_section">
+      <div class="sun_section_head">
+        <h2 class="sun_section_title">最新收录</h2>
+        <a class="sun_section_more" href="list.html">
+          全部矿石
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_right"></use></svg>
+        </a>
+      </div>
+      <div class="sun_mineral_list" id="sun_home_latest"></div>
+    </section>
+
+    <!-- 科普互动入口 -->
+    <section class="sun_section">
+      <div class="sun_section_head">
+        <h2 class="sun_section_title">科普互动</h2>
+      </div>
+      <div class="sun_mineral_list">
+        <a class="sun_mineral_card" href="quiz.html">
+          <div class="sun_mineral_thumb">
+            <img src="images/sun_mineral_01.svg" alt="矿石知识小测">
+            <span class="sun_mineral_thumb_tag">小测</span>
           </div>
-        </div>
-      </section>
-    </main>
+          <div class="sun_mineral_body">
+            <div>
+              <div class="sun_mineral_head"><span class="sun_mineral_name">矿石知识小测</span></div>
+              <p class="sun_mineral_summary">从硬度、化学式与产地三个维度随机出题，看看你能答对几道。</p>
+            </div>
+            <div class="sun_mineral_meta"><span class="sun_chip sun_chip_gold">5 道题</span><span class="sun_chip">即时判分</span></div>
+          </div>
+        </a>
+        <a class="sun_mineral_card" href="about.html">
+          <div class="sun_mineral_thumb">
+            <img src="images/sun_mineral_19.svg" alt="矿物学基础">
+            <span class="sun_mineral_thumb_tag">科普</span>
+          </div>
+          <div class="sun_mineral_body">
+            <div>
+              <div class="sun_mineral_head"><span class="sun_mineral_name">矿物学基础</span></div>
+              <p class="sun_mineral_summary">莫氏硬度表、矿物分类体系与肉眼鉴定矿物的四个步骤。</p>
+            </div>
+            <div class="sun_mineral_meta"><span class="sun_chip">硬度表</span><span class="sun_chip sun_chip_cyan">鉴定方法</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
 
-    <footer class="sun_footer">
-      <span>© 2026 校园二手交易平台 · 孙家政 · 24001011001</span>
-      <span class="sun_footer__model">HTML · CSS · JavaScript · Supabase</span>
-    </footer>
+  <footer class="sun_footer">
+    <nav class="sun_footer_links">
+      <a href="index.html">首页</a>
+      <a href="list.html">矿石图鉴</a>
+      <a href="search.html">搜索</a>
+      <a href="quiz.html">知识小测</a>
+      <a href="about.html">关于</a>
+      <a href="profile.html">我的</a>
+      <a href="login.html">登录</a>
+      <a href="register.html">注册</a>
+      <a href="admin/index.html">后台管理</a>
+    </nav>
+    <div class="sun_footer_note">
+      <strong>矿石志 · 地质矿石科普展示</strong><br>
+      姓名：孙家政 | 学号：24001011001 | 高级网页设计 I 三级项目
+    </div>
+  </footer>
 
-    <script src="js/vendor/supabase.js"></script>
-    <script src="js/sun_supabase.js"></script>
-    <script src="js/sun_canvas.js"></script>
-  </body>
+  <nav class="sun_tabbar">
+    <a class="sun_tabbar_item" data-sun_tab_name="home" href="index.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_home"></use></svg>
+      <span>首页</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="list" href="list.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_book"></use></svg>
+      <span>图鉴</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="search" href="search.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+      <span>搜索</span>
+    </a>
+    <a class="sun_tabbar_item" data-sun_tab_name="profile" href="profile.html">
+      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_user"></use></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script src="js/sun_api.js"></script>
+  <script src="js/sun_ui.js"></script>
+  <script src="js/sun_home.js"></script>
+</body>
 </html>

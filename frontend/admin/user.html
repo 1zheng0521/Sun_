@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：后台用户管理（CRUD） -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e13">
+  <title>用户管理 · 矿石志管理端</title>
+  <link rel="stylesheet" href="../css/sun_base.css">
+  <link rel="stylesheet" href="../css/sun_admin.css">
+</head>
+<body class="sun_admin_body">
+  <div class="sun_admin_layout">
+    <aside class="sun_admin_sidebar">
+      <div class="sun_admin_logo">
+        <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_crystal"></use></svg>
+        <div>
+          <span class="sun_admin_logo_text">矿石志</span>
+          <span class="sun_admin_logo_sub">MINERAL ADMIN</span>
+        </div>
+      </div>
+      <nav class="sun_admin_nav">
+        <a class="sun_admin_nav_item" data-sun_nav="index" href="index.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_chart"></use></svg>
+          数据仪表盘
+        </a>
+        <a class="sun_admin_nav_item" data-sun_nav="mineral" href="mineral.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_crystal"></use></svg>
+          矿石管理
+        </a>
+        <a class="sun_admin_nav_item" data-sun_nav="category" href="category.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_layers"></use></svg>
+          分类管理
+        </a>
+        <a class="sun_admin_nav_item" data-sun_nav="user" href="user.html">
+          <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_users"></use></svg>
+          用户管理
+        </a>
+      </nav>
+      <div class="sun_admin_sidebar_foot">
+        姓名：孙家政<br>
+        学号：24001011001<br>
+        <a href="../index.html" style="color:var(--sun_cyan)">← 返回前台</a>
+      </div>
+    </aside>
+
+    <div class="sun_admin_main">
+      <header class="sun_admin_topbar">
+        <div>
+          <div class="sun_admin_topbar_title">用户管理</div>
+          <div class="sun_admin_topbar_sub">密码由 bcrypt 加密存储，编辑时留空表示不修改</div>
+        </div>
+        <div class="sun_admin_userbox">
+          <img id="sun_admin_user_avatar" src="../images/sun_avatar_default.svg" alt="头像">
+          <span id="sun_admin_user_name">管理员</span>
+          <button type="button" class="sun_btn sun_btn_ghost sun_btn_sm" id="sun_admin_logout">退出登录</button>
+        </div>
+      </header>
+
+      <main class="sun_admin_content">
+        <div class="sun_admin_panel">
+          <div class="sun_admin_toolbar">
+            <div class="sun_field_box">
+              <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_search"></use></svg>
+              <input type="text" id="sun_user_kw" placeholder="按用户名或昵称搜索" maxlength="20">
+            </div>
+            <button type="button" class="sun_btn sun_btn_ghost" id="sun_user_search">搜索</button>
+            <div class="sun_admin_spacer"></div>
+            <button type="button" class="sun_btn" id="sun_user_add">
+              <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_plus"></use></svg>
+              新增用户
+            </button>
+          </div>
+
+          <div class="sun_admin_table_wrap">
+            <table class="sun_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>用户名</th>
+                  <th>昵称</th>
+                  <th>邮箱</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>最近登录</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="sun_user_tbody">
+                <tr><td colspan="9" class="sun_admin_empty">加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="sun_admin_pager" id="sun_user_pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="sun_admin_modal" id="sun_user_modal">
+    <div class="sun_admin_modal_box" style="max-width:520px">
+      <div class="sun_admin_modal_head">
+        <span id="sun_user_modal_title">新增用户</span>
+        <button type="button" class="sun_admin_modal_close" data-sun_modal_close aria-label="关闭">
+          <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_close"></use></svg>
+        </button>
+      </div>
+      <div class="sun_admin_modal_body">
+        <form class="sun_form" id="sun_user_form">
+          <input type="hidden" id="sun_user_id">
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_user_username">用户名 *</label>
+            <div class="sun_field_box"><input type="text" id="sun_user_username" maxlength="20" placeholder="字母开头，4-20 位"></div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_user_nickname">昵称</label>
+            <div class="sun_field_box"><input type="text" id="sun_user_nickname" maxlength="20" placeholder="默认与用户名相同"></div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_user_email">邮箱</label>
+            <div class="sun_field_box"><input type="email" id="sun_user_email" maxlength="60" placeholder="选填"></div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_user_password">密码</label>
+            <div class="sun_field_box"><input type="password" id="sun_user_password" maxlength="20" placeholder="新增必填，编辑留空则不修改"></div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_user_role">角色</label>
+            <div class="sun_field_box">
+              <select id="sun_user_role">
+                <option value="user">普通用户</option>
+                <option value="admin">管理员</option>
+              </select>
+            </div>
+          </div>
+          <div class="sun_field">
+            <label class="sun_field_label" for="sun_user_status">状态</label>
+            <div class="sun_field_box">
+              <select id="sun_user_status">
+                <option value="1">正常</option>
+                <option value="0">禁用</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="sun_admin_modal_foot">
+        <button type="button" class="sun_btn sun_btn_ghost sun_btn_sm" data-sun_modal_close>取消</button>
+        <button type="button" class="sun_btn sun_btn_sm" id="sun_user_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/sun_api.js"></script>
+  <script src="../js/sun_ui.js"></script>
+  <script src="../js/admin/sun_admin_common.js"></script>
+  <script src="../js/admin/sun_user.js"></script>
+</body>
+</html>
