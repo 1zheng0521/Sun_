@@ -230,11 +230,11 @@
         sun_particles.push({
           x: Math.random() * sun_w,
           y: Math.random() * sun_h,
-          r: 1.2 + Math.random() * 2.6,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: -0.12 - Math.random() * 0.28,
-          alpha: 0.16 + Math.random() * 0.5,
-          hue: Math.random() > 0.62 ? "cy" : "gd"
+          r: 0.8 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: -0.08 - Math.random() * 0.2,
+          alpha: 0.1 + Math.random() * 0.26,
+          hue: Math.random() > 0.55 ? "slate" : "blue"
         });
       }
     }
@@ -268,9 +268,9 @@
         sun_ctx.lineTo(sun_p.x - sun_p.r, sun_p.y);
         sun_ctx.closePath();
         sun_ctx.fillStyle =
-          sun_p.hue === "cy"
-            ? "rgba(79,209,197," + sun_p.alpha * 0.7 + ")"
-            : "rgba(232,180,100," + sun_p.alpha + ")";
+          sun_p.hue === "blue"
+            ? "rgba(47, 110, 168, " + sun_p.alpha + ")"
+            : "rgba(122, 134, 152, " + sun_p.alpha + ")";
         sun_ctx.fill();
       }
       sun_window.requestAnimationFrame(sun_draw);
@@ -442,6 +442,65 @@
     return sun_html;
   }
 
+  /* ---------- 卡片滚动入场 ---------- */
+  function sun_init_reveal() {
+    if (!sun_window.IntersectionObserver) {
+      return;
+    }
+    if (sun_window.matchMedia && sun_window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    var sun_observer = new IntersectionObserver(function (sun_entries) {
+      for (var sun_i = 0; sun_i < sun_entries.length; sun_i++) {
+        var sun_entry = sun_entries[sun_i];
+        if (!sun_entry.isIntersecting) {
+          continue;
+        }
+        var sun_target = sun_entry.target;
+        sun_observer.unobserve(sun_target);
+        sun_target.classList.add("sun_reveal_in");
+        sun_window.setTimeout(function (sun_node) {
+          return function () {
+            sun_node.classList.remove("sun_reveal", "sun_reveal_in");
+          };
+        }(sun_target), 620);
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px 60px 0px" });
+
+    function sun_tag(sun_node) {
+      if (sun_node.classList.contains("sun_reveal") || sun_node.classList.contains("sun_reveal_in")) {
+        return;
+      }
+      sun_node.classList.add("sun_reveal");
+      sun_observer.observe(sun_node);
+    }
+
+    function sun_scan(sun_root) {
+      if (!sun_root || sun_root.nodeType !== 1) {
+        return;
+      }
+      if (sun_root.classList.contains("sun_mineral_card")) {
+        sun_tag(sun_root);
+      }
+      var sun_nodes = sun_root.querySelectorAll(".sun_mineral_card");
+      for (var sun_i = 0; sun_i < sun_nodes.length; sun_i++) {
+        sun_tag(sun_nodes[sun_i]);
+      }
+    }
+
+    sun_scan(sun_doc.body);
+    if (sun_window.MutationObserver) {
+      new MutationObserver(function (sun_records) {
+        for (var sun_i = 0; sun_i < sun_records.length; sun_i++) {
+          var sun_added = sun_records[sun_i].addedNodes;
+          for (var sun_j = 0; sun_j < sun_added.length; sun_j++) {
+            sun_scan(sun_added[sun_j]);
+          }
+        }
+      }).observe(sun_doc.body, { childList: true, subtree: true });
+    }
+  }
+
   // 页面初始化统一入口（后台 PC 页面不做移动端初始化）
   function sun_init_page() {
     if (sun_doc.body.classList.contains("sun_admin_body")) {
@@ -450,6 +509,7 @@
     sun_init_header_scroll();
     sun_init_tabbar();
     sun_init_backtop();
+    sun_init_reveal();
   }
 
   sun_window.sun_ui = {

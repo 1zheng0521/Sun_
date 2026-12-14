@@ -176,15 +176,39 @@
     sun_charts.views.setOption(sun_option, true);
   }
 
+  function sun_count_up(sun_el, sun_value) {
+    if (!sun_el) {
+      return;
+    }
+    var sun_to = Number(sun_value) || 0;
+    if (!window.requestAnimationFrame || sun_to === 0) {
+      sun_el.textContent = sun_to;
+      return;
+    }
+    var sun_start = null;
+    function sun_step(sun_time) {
+      if (sun_start === null) {
+        sun_start = sun_time;
+      }
+      var sun_ratio = Math.min((sun_time - sun_start) / 700, 1);
+      var sun_eased = 1 - Math.pow(1 - sun_ratio, 3);
+      sun_el.textContent = Math.round(sun_to * sun_eased);
+      if (sun_ratio < 1) {
+        window.requestAnimationFrame(sun_step);
+      }
+    }
+    window.requestAnimationFrame(sun_step);
+  }
+
   function sun_load_stat() {
     sun_api
       .get("/api/admin/stat/overview")
       .then(function (sun_data) {
-        document.getElementById("sun_stat_mineral").textContent = sun_data.counts.mineral;
-        document.getElementById("sun_stat_category").textContent = sun_data.counts.category;
-        document.getElementById("sun_stat_user").textContent = sun_data.counts.user;
-        document.getElementById("sun_stat_favorite").textContent = sun_data.counts.favorite;
-        document.getElementById("sun_stat_views").textContent = sun_data.counts.views;
+        sun_count_up(document.getElementById("sun_stat_mineral"), sun_data.counts.mineral);
+        sun_count_up(document.getElementById("sun_stat_category"), sun_data.counts.category);
+        sun_count_up(document.getElementById("sun_stat_user"), sun_data.counts.user);
+        sun_count_up(document.getElementById("sun_stat_favorite"), sun_data.counts.favorite);
+        sun_count_up(document.getElementById("sun_stat_views"), sun_data.counts.views);
         sun_render_category(sun_data.categoryDist || []);
         sun_render_week(sun_data.weekNew || []);
         sun_render_views((sun_data.topViews || []).slice().reverse());

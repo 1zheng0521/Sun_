@@ -939,15 +939,14 @@ button {
 /* ==================== 15. 返回顶部 / 全局背景 ==================== */
 .sun_canvas_bg {
   position: fixed;
-  left: 50%;
+  left: 0;
   top: 0;
-  transform: translateX(-50%);
   z-index: 0;
   width: 100%;
-  max-width: var(--sun_shell);
+  max-width: none;
   height: 100%;
   pointer-events: none;
-  opacity: 0.9;
+  opacity: 0.55;
 }
 
 .sun_backtop {
@@ -3220,4 +3219,52 @@ body {
   max-width: 620px;
   height: 46px;
   margin: 0 auto 30px;
+}
+
+/* ==================== 27. 动效增强：滚动入场 + 导航下划线 ==================== */
+/* 卡片进入视口时上浮淡入，动画结束后移除类，避免影响 hover 变换 */
+.sun_reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.sun_reveal.sun_reveal_in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 顶部导航：下划线从中间向两侧展开 */
+.sun_nav_item {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+.sun_nav_item.sun_nav_active {
+  border-bottom-color: transparent;
+}
+
+.sun_nav_item::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 0;
+  height: 2px;
+  background: #9ec7e6;
+  transform: translateX(-50%);
+  transition: width 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.sun_nav_item:hover::after,
+.sun_nav_item.sun_nav_active::after {
+  width: calc(100% - 30px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun_reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
