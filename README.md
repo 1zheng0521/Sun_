@@ -134,6 +134,7 @@ npm start          # 或双击 sun_run.bat
 
 - 前台：<http://localhost:5173/>
 - 后台：<http://localhost:5173/admin/index.html>
+- 源码仓库：<https://github.com/1zheng0521/Sun_>
 - 线上静态演示版：<https://37pi25polvwh9wpztqg.traesite.cn/>（内置 20 种矿物与 8 个分类的数据快照，只读浏览；
   登录、收藏、AI 讲解与后台管理需本地运行）
 
