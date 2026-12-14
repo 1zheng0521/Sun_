@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：孙家政 | 学号：24001011001 |
  * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash |
  * 说明：矿石详情页逻辑：URL 传参取详情、属性表渲染、收藏切换、AI 讲解问答、相关推荐
@@ -234,7 +234,7 @@
       .then(function (sun_data) {
         sun_detail = sun_data;
         sun_favorited = !!sun_data.favorited;
-        document.title = sun_data.mineral.name + " · 矿石志";
+        document.title = sun_data.mineral.name + " · 中国地质博物馆";
         sun_render();
       })
       .catch(function (sun_error) {

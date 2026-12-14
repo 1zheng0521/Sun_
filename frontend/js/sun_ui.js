@@ -323,6 +323,28 @@
       Array.prototype.forEach.call(sun_dots, function (sun_dot, sun_i) {
         sun_dot.classList.toggle("sun_carousel_dot_active", sun_i === sun_index);
       });
+      // 页码：01 / 03
+      var sun_count = sun_root.querySelector(".sun_carousel_count b");
+      if (sun_count) {
+        var sun_no = sun_index + 1;
+        sun_count.textContent = (sun_no < 10 ? "0" : "") + sun_no;
+      }
+    }
+
+    // 左右切换按钮
+    var sun_prev = sun_root.querySelector("[data-sun_prev]");
+    var sun_next = sun_root.querySelector("[data-sun_next]");
+    if (sun_prev) {
+      sun_prev.addEventListener("click", function () {
+        sun_go(sun_index - 1);
+        sun_restart();
+      });
+    }
+    if (sun_next) {
+      sun_next.addEventListener("click", function () {
+        sun_go(sun_index + 1);
+        sun_restart();
+      });
     }
 
     function sun_restart() {

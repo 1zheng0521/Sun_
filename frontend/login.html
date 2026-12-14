@@ -1,27 +1,43 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：登录页（图形验证码 + JWT） -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0e1116">
-  <title>登录 · 矿石志</title>
+  <meta name="viewport" content="width=1280">
+  <meta name="theme-color" content="#2b2d31">
+  <title>登录 · 中国地质博物馆</title>
   <link rel="stylesheet" href="css/sun_base.css">
 </head>
-<body class="sun_body" data-sun_tab="profile">
+<body class="sun_body sun_page_auth" data-sun_tab="profile">
   <header class="sun_header">
     <div class="sun_header_inner">
-      <a class="sun_header_back" href="index.html" aria-label="返回首页">
-        <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_left"></use></svg>
+      <a class="sun_brand" href="index.html">
+        <svg class="sun_icon sun_brand_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_crystal"></use></svg>
+        <span class="sun_brand_text">中国地质博物馆</span>
+        <span class="sun_brand_sub">THE GEOLOGICAL MUSEUM OF CHINA</span>
       </a>
-      <span class="sun_header_title">登录</span>
-      <span class="sun_header_action" style="visibility:hidden"></span>
+      <nav class="sun_nav">
+        <a class="sun_nav_item" href="index.html">首页</a>
+        <a class="sun_nav_item" href="list.html">矿石图鉴</a>
+        <a class="sun_nav_item" href="search.html">搜索</a>
+        <a class="sun_nav_item" href="quiz.html">知识小测</a>
+        <a class="sun_nav_item" href="about.html">关于</a>
+        <a class="sun_nav_item" href="profile.html">我的</a>
+      </nav>
+      <div class="sun_header_right">
+        <a class="sun_header_action" href="search.html" aria-label="搜索">
+          <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+        </a>
+        <a class="sun_header_action" href="admin/index.html" aria-label="后台管理">
+          <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_shield"></use></svg>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="sun_main">
     <div class="sun_about_hero" style="text-align:center">
-      <h2>欢迎回到矿石志</h2>
+      <h2>欢迎回到中国地质博物馆</h2>
       <p class="sun_paragraph" style="text-align:center">登录后可收藏矿石标本、保存学习记录，并进入后台管理端。</p>
     </div>
 
@@ -82,32 +98,14 @@
       <a href="admin/index.html">后台管理</a>
     </nav>
     <div class="sun_footer_note">
-      <strong>矿石志 · 地质矿石科普展示</strong><br>
+      <strong>中国地质博物馆 · 地质矿石科普展示</strong><br>
       姓名：孙家政 | 学号：24001011001 | 高级网页设计 I 三级项目
     </div>
   </footer>
-
-  <nav class="sun_tabbar">
-    <a class="sun_tabbar_item" data-sun_tab_name="home" href="index.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_home"></use></svg>
-      <span>首页</span>
-    </a>
-    <a class="sun_tabbar_item" data-sun_tab_name="list" href="list.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_book"></use></svg>
-      <span>图鉴</span>
-    </a>
-    <a class="sun_tabbar_item" data-sun_tab_name="search" href="search.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
-      <span>搜索</span>
-    </a>
-    <a class="sun_tabbar_item" data-sun_tab_name="profile" href="profile.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_user"></use></svg>
-      <span>我的</span>
-    </a>
-  </nav>
 
   <script src="js/sun_api.js"></script>
   <script src="js/sun_ui.js"></script>
   <script src="js/sun_login.js"></script>
 </body>
 </html>
+

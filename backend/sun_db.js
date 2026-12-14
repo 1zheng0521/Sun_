@@ -17,6 +17,8 @@ const sun_pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   charset: "utf8mb4",
+  // MySQL 8 默认 caching_sha2_password，本地明文连接需允许取回服务器公钥
+  allowPublicKeyRetrieval: true,
   dateStrings: true,
   decimalNumbers: true
 });

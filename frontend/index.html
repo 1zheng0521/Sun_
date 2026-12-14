@@ -1,39 +1,46 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!-- 姓名：孙家政 | 学号：24001011001 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 说明：首页 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0e1116">
+  <meta name="viewport" content="width=1280">
+  <meta name="theme-color" content="#2b2d31">
   <meta name="description" content="地质矿石科普展示：矿物图鉴、属性速查与 AI 讲解">
-  <title>矿石志 · 地质矿石科普展示</title>
+  <title>中国地质博物馆 · 地质矿石科普展示</title>
   <link rel="stylesheet" href="css/sun_base.css">
 </head>
-<body class="sun_body" data-sun_tab="home">
+<body class="sun_body sun_page_home" data-sun_tab="home">
   <canvas id="sun_particle_canvas" class="sun_canvas_bg"></canvas>
 
   <header class="sun_header">
     <div class="sun_header_inner">
       <a class="sun_brand" href="index.html">
         <svg class="sun_icon sun_brand_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_crystal"></use></svg>
-        <span class="sun_brand_text">矿石志</span>
-        <span class="sun_brand_sub">MINERAL</span>
+        <span class="sun_brand_text">中国地质博物馆</span>
+        <span class="sun_brand_sub">THE GEOLOGICAL MUSEUM OF CHINA</span>
       </a>
-      <span class="sun_header_title"></span>
-      <a class="sun_header_action" href="search.html" aria-label="搜索">
-        <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
-      </a>
+      <nav class="sun_nav">
+        <a class="sun_nav_item sun_nav_active" href="index.html">首页</a>
+        <a class="sun_nav_item" href="list.html">矿石图鉴</a>
+        <a class="sun_nav_item" href="search.html">搜索</a>
+        <a class="sun_nav_item" href="quiz.html">知识小测</a>
+        <a class="sun_nav_item" href="about.html">关于</a>
+        <a class="sun_nav_item" href="profile.html">我的</a>
+      </nav>
+      <div class="sun_header_right">
+        <a class="sun_header_action" href="search.html" aria-label="搜索">
+          <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+        </a>
+        <a class="sun_header_action" href="admin/index.html" aria-label="后台管理">
+          <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_shield"></use></svg>
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="sun_main">
-    <a class="sun_search_entry" href="search.html">
-      <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
-      <span>搜索矿石名称、化学式或产地</span>
-    </a>
-
-    <!-- 轮播图 -->
-    <section class="sun_section">
+    <!-- 首页主视觉：左侧标本轮播 + 右侧栏目简介与入口（版式参考中国地质博物馆官网） -->
+    <section class="sun_home_hero">
       <div class="sun_carousel" id="sun_home_carousel">
         <div class="sun_carousel_track">
           <a class="sun_carousel_slide" href="detail.html?id=8">
@@ -64,9 +71,66 @@
             </div>
           </a>
         </div>
-        <div class="sun_carousel_dots"></div>
+        <div class="sun_carousel_bar">
+          <div class="sun_carousel_dots"></div>
+          <span class="sun_carousel_count"><b>01</b> / 03</span>
+          <button class="sun_carousel_arrow" type="button" data-sun_prev aria-label="上一张">
+            <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_left"></use></svg>
+          </button>
+          <button class="sun_carousel_arrow" type="button" data-sun_next aria-label="下一张">
+            <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_arrow_right"></use></svg>
+          </button>
+        </div>
       </div>
+
+      <aside class="sun_hero_side">
+        <h1 class="sun_hero_title">馆藏精品</h1>
+        <p class="sun_hero_desc">
+          中国地质博物馆（教学演示站）收录 20 种常见矿物标本，涵盖自然元素、硫化物、氧化物、
+          硅酸盐与碳酸盐等大类。每份标本档案记录化学式、莫氏硬度、密度、颜色、成因与代表性产地，
+          可按大类浏览，也可从右侧拼贴卡片直接进入标本详情。
+        </p>
+        <nav class="sun_hero_tags">
+          <a class="sun_hero_tag_active" href="list.html">矿物类</a>
+          <a href="list.html">硅酸盐类</a>
+          <a href="list.html">氧化物类</a>
+          <a href="list.html">硫化物类</a>
+        </nav>
+        <div class="sun_hero_tiles">
+          <a class="sun_hero_tile sun_hero_tile_main" href="detail.html?id=6">
+            <img src="images/sun_mineral_06.svg" alt="萤石与方解石晶簇">
+            <span class="sun_hero_tile_cap">萤石与方解石晶簇</span>
+          </a>
+          <a class="sun_hero_tile sun_hero_tile_sm" href="detail.html?id=2">
+            <img src="images/sun_mineral_02.svg" alt="方解石标本">
+          </a>
+          <a class="sun_hero_note" href="detail.html?id=2">
+            <strong>方解石</strong>
+            <span>三方晶系，三组解理完全，遇稀盐酸剧烈起泡，是石灰岩的主要造岩矿物。</span>
+          </a>
+          <a class="sun_hero_tile sun_hero_tile_link" href="list.html">
+            <span class="sun_hero_tile_big">矿物类</span>
+            <span class="sun_hero_tile_sub">20 种标本</span>
+          </a>
+          <a class="sun_hero_tile" href="detail.html?id=20">
+            <img src="images/sun_mineral_20.svg" alt="刚玉标本">
+            <span class="sun_hero_tile_cap">刚玉</span>
+          </a>
+        </div>
+      </aside>
     </section>
+
+    <!-- 公告栏（酒红通栏，参考馆方首页公告条） -->
+    <section class="sun_notice">
+      <span class="sun_notice_label">公告</span>
+      <a class="sun_notice_item" href="list.html">馆藏图鉴已收录 20 种矿物标本，支持按矿物大类检索与关键字搜索</a>
+      <a class="sun_notice_more" href="about.html">更多</a>
+    </section>
+
+    <a class="sun_search_entry" href="search.html">
+      <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
+      <span>搜索矿石名称、化学式或产地</span>
+    </a>
 
     <!-- 分类快捷入口 -->
     <section class="sun_section">
@@ -153,32 +217,14 @@
       <a href="admin/index.html">后台管理</a>
     </nav>
     <div class="sun_footer_note">
-      <strong>矿石志 · 地质矿石科普展示</strong><br>
+      <strong>中国地质博物馆 · 地质矿石科普展示</strong><br>
       姓名：孙家政 | 学号：24001011001 | 高级网页设计 I 三级项目
     </div>
   </footer>
-
-  <nav class="sun_tabbar">
-    <a class="sun_tabbar_item" data-sun_tab_name="home" href="index.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_home"></use></svg>
-      <span>首页</span>
-    </a>
-    <a class="sun_tabbar_item" data-sun_tab_name="list" href="list.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_book"></use></svg>
-      <span>图鉴</span>
-    </a>
-    <a class="sun_tabbar_item" data-sun_tab_name="search" href="search.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_search"></use></svg>
-      <span>搜索</span>
-    </a>
-    <a class="sun_tabbar_item" data-sun_tab_name="profile" href="profile.html">
-      <svg class="sun_icon" aria-hidden="true"><use href="images/sun_icons.svg#sun_icon_user"></use></svg>
-      <span>我的</span>
-    </a>
-  </nav>
 
   <script src="js/sun_api.js"></script>
   <script src="js/sun_ui.js"></script>
   <script src="js/sun_home.js"></script>
 </body>
 </html>
+

@@ -14,3 +14,10 @@ Thumbs.db
 .vscode/
 .trae-html-share-packages/
 *.log
+
+# 交付物与素材（单独提交，不入库）
+.screenshots/
+*.mp4
+~$*
+高级网页设计I 三级项目报告*
+高级网页设计I 三级项目实验指导书*

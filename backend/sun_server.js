@@ -47,8 +47,11 @@ sun_app.use(function (req, res) {
     res.json({ code: 404, message: "接口不存在", data: null });
     return;
   }
-  res.status(404).sendFile(path.join(__dirname, "..", "frontend", "404.html"), function () {
-    res.status(404).type("text/plain; charset=utf-8").send("404 页面不存在");
+  res.status(404).sendFile(path.join(__dirname, "..", "frontend", "404.html"), function (sun_err) {
+    // 仅在 404 页面本身发送失败时兜底，避免响应头重复发送导致进程崩溃
+    if (sun_err && !res.headersSent) {
+      res.type("text/plain; charset=utf-8").send("404 页面不存在");
+    }
   });
 });
 

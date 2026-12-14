@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：孙家政 | 学号：24001011001 |
  * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash |
  * 说明：我的页面逻辑：登录态展示、资料读取、我的收藏、退出登录、管理端入口
@@ -29,7 +29,7 @@
       '<a class="sun_menu_item" href="quiz.html">' +
       sun_ui.icon("star") + "矿石知识小测" + sun_ui.icon("arrow_right", "sun_menu_arrow") + "</a>" +
       '<a class="sun_menu_item" href="about.html">' +
-      sun_ui.icon("info") + "关于矿石志" + sun_ui.icon("arrow_right", "sun_menu_arrow") + "</a>" +
+      sun_ui.icon("info") + "关于中国地质博物馆" + sun_ui.icon("arrow_right", "sun_menu_arrow") + "</a>" +
       '<a class="sun_menu_item" href="admin/index.html">' +
       sun_ui.icon("chart") + "管理端首页" +
       '<span class="sun_menu_badge">后台</span>' + sun_ui.icon("arrow_right", "sun_menu_arrow") + "</a>" +
@@ -59,7 +59,7 @@
       '<a class="sun_menu_item" href="quiz.html">' +
       sun_ui.icon("star") + "矿石知识小测" + sun_ui.icon("arrow_right", "sun_menu_arrow") + "</a>" +
       '<a class="sun_menu_item" href="about.html">' +
-      sun_ui.icon("info") + "关于矿石志" + sun_ui.icon("arrow_right", "sun_menu_arrow") + "</a>" +
+      sun_ui.icon("info") + "关于中国地质博物馆" + sun_ui.icon("arrow_right", "sun_menu_arrow") + "</a>" +
       '<a class="sun_menu_item" href="admin/index.html">' +
       sun_ui.icon("chart") + "管理端首页" +
       '<span class="sun_menu_badge">' + (sun_is_admin ? "管理员" : "后台") + "</span>" +

@@ -1,0 +1,13 @@
+我的题目：地址矿石科普展示页面。项目：移动端。git仓库地址：https://github.com/1zheng0521/Sun_。硅基api-key sk-jfupxwqygrcgjaqyeacyhtqvhfpfazogomdanuyxjdjpmiyv。
+curl --request POST \
+  --url https://api.siliconflow.cn/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello, please introduce yourself."}
+    ]
+  }'
+仿照网上中国地质博物馆的页面网页
