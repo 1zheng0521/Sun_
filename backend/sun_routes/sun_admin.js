@@ -318,13 +318,24 @@ sun_admin_router.get(
         ORDER BY value DESC`
     );
 
-    const sun_week_new = await sun_query(
+    const sun_week_raw = await sun_query(
       `SELECT DATE_FORMAT(created_at, '%m-%d') AS label, COUNT(*) AS value
          FROM sun_mineral
-        WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)
+        WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
         GROUP BY DATE_FORMAT(created_at, '%m-%d')
         ORDER BY label ASC`
     );
+
+    // 补齐近 30 天的空白天，避免折线图因缺少日期而整块空白
+    const sun_week_new = [];
+    for (let sun_i = 29; sun_i >= 0; sun_i--) {
+      const sun_day = new Date();
+      sun_day.setDate(sun_day.getDate() - sun_i);
+      const sun_label =
+        String(sun_day.getMonth() + 1).padStart(2, "0") + "-" + String(sun_day.getDate()).padStart(2, "0");
+      const sun_hit = sun_week_raw.find((sun_row) => sun_row.label === sun_label);
+      sun_week_new.push({ label: sun_label, value: sun_hit ? Number(sun_hit.value) : 0 });
+    }
 
     const sun_top_views = await sun_query(
       "SELECT name, views FROM sun_mineral ORDER BY views DESC LIMIT 6"

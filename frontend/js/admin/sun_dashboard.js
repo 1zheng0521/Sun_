@@ -11,11 +11,11 @@
   }
   sun_admin.init("index");
 
-  var SUN_GOLD = "#e8b464";
-  var SUN_CYAN = "#4fd1c5";
-  var SUN_TEXT = "#8d9aad";
-  var SUN_LINE = "rgba(255,255,255,0.08)";
-  var SUN_PALETTE = ["#e8b464", "#4fd1c5", "#9d8cf5", "#ef6b6b", "#5bd18b", "#e0a58c", "#7f9ef0", "#d7a464"];
+  var SUN_GOLD = "#2f6ea8";
+  var SUN_CYAN = "#1f6f60";
+  var SUN_TEXT = "#5b6371";
+  var SUN_LINE = "rgba(22,26,32,0.08)";
+  var SUN_PALETTE = ["#2f6ea8", "#1f6f60", "#9096a3", "#6b7f9e", "#a8453f", "#4380b6", "#3f8f7c", "#8a92a0"];
 
   var sun_charts = {};
 
@@ -75,7 +75,7 @@
         type: "pie",
         radius: ["42%", "68%"],
         center: ["36%", "52%"],
-        itemStyle: { borderColor: "#11161e", borderWidth: 2, borderRadius: 6 },
+        itemStyle: { borderColor: "#ffffff", borderWidth: 2, borderRadius: 6 },
         label: { show: false },
         labelLine: { show: false },
         emphasis: { scaleSize: 6 },
@@ -123,8 +123,8 @@
             x2: 0,
             y2: 1,
             colorStops: [
-              { offset: 0, color: "rgba(232,180,100,.42)" },
-              { offset: 1, color: "rgba(232,180,100,0)" }
+              { offset: 0, color: "rgba(47,110,168,0.30)" },
+              { offset: 1, color: "rgba(47,110,168,0)" }
             ]
           }
         }
@@ -211,7 +211,7 @@
             x2: 1,
             y2: 0,
             colorStops: [
-              { offset: 0, color: "#9d8cf5" },
+              { offset: 0, color: "#6b7f9e" },
               { offset: 1, color: SUN_GOLD }
             ]
           }
