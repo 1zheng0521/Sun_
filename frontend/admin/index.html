@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0e13">
   <title>仪表盘 · 矿石志管理端</title>
+  <link rel="icon" type="image/svg+xml" href="../images/sun_favicon.svg">
   <link rel="stylesheet" href="../css/sun_base.css">
   <link rel="stylesheet" href="../css/sun_admin.css">
 </head>
@@ -104,15 +105,27 @@
           </div>
         </section>
 
-        <section class="sun_admin_panel">
-          <div class="sun_admin_panel_head">
-            <div class="sun_admin_panel_title">
-              <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_fire"></use></svg>
-              浏览量 Top 6
+        <section class="sun_admin_chart_row">
+          <div class="sun_admin_panel">
+            <div class="sun_admin_panel_head">
+              <div class="sun_admin_panel_title">
+                <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_fire"></use></svg>
+                浏览量 Top 6
+              </div>
+              <a class="sun_admin_link" href="mineral.html">前往矿石管理</a>
             </div>
-            <a class="sun_admin_link" href="mineral.html">前往矿石管理</a>
+            <div class="sun_admin_chart sun_admin_chart_sm" id="sun_chart_views"></div>
           </div>
-          <div class="sun_admin_chart sun_admin_chart_sm" id="sun_chart_views"></div>
+          <div class="sun_admin_panel">
+            <div class="sun_admin_panel_head">
+              <div class="sun_admin_panel_title">
+                <svg class="sun_icon" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_heart"></use></svg>
+                收藏 Top 5
+              </div>
+              <span style="font-size:11px;color:var(--sun_text_weak)">按 sun_favorite.mineral_id 聚合</span>
+            </div>
+            <div class="sun_admin_chart sun_admin_chart_sm" id="sun_chart_favorite"></div>
+          </div>
         </section>
       </main>
     </div>

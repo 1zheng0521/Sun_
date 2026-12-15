@@ -330,11 +330,21 @@ sun_admin_router.get(
       "SELECT name, views FROM sun_mineral ORDER BY views DESC LIMIT 6"
     );
 
+    const sun_top_favorite = await sun_query(
+      `SELECT m.name, COUNT(f.id) AS value
+         FROM sun_mineral m
+         JOIN sun_favorite f ON f.mineral_id = m.id
+        GROUP BY m.id, m.name
+        ORDER BY value DESC
+        LIMIT 5`
+    );
+
     sun_ok(res, {
       counts: sun_counts[0],
       categoryDist: sun_category_dist,
       weekNew: sun_week_new,
-      topViews: sun_top_views
+      topViews: sun_top_views,
+      topFavorite: sun_top_favorite
     });
   })
 );

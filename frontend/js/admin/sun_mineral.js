@@ -207,6 +207,56 @@
     sun_load_list();
   }, 450));
 
+  // 导出当前筛选条件下的全部矿石为 CSV（带 BOM，Excel 直接打开不乱码）
+  var sun_export_btn = document.getElementById("sun_mineral_export");
+  if (sun_export_btn) {
+    sun_export_btn.addEventListener("click", function () {
+      sun_api
+        .get("/api/admin/mineral/list", { page: 1, size: 1000, kw: sun_state.kw })
+        .then(function (sun_data) {
+          var sun_head = ["ID", "名称", "英文名", "分类", "化学式", "莫氏硬度", "密度", "颜色", "产地", "状态", "浏览量"];
+          var sun_rows = [sun_head];
+          (sun_data.list || []).forEach(function (sun_item) {
+            sun_rows.push([
+              sun_item.id,
+              sun_item.name,
+              sun_item.en_name,
+              sun_item.category_name || "",
+              sun_item.formula,
+              sun_item.hardness,
+              sun_item.density,
+              sun_item.color,
+              sun_item.origin,
+              Number(sun_item.status) === 1 ? "上架" : "下架",
+              sun_item.views
+            ]);
+          });
+          var sun_csv = sun_rows
+            .map(function (sun_row) {
+              return sun_row
+                .map(function (sun_cell) {
+                  return '"' + String(sun_cell === null || sun_cell === undefined ? "" : sun_cell).replace(/"/g, '""') + '"';
+                })
+                .join(",");
+            })
+            .join("\r\n");
+          var sun_blob = new Blob(["\ufeff" + sun_csv], { type: "text/csv;charset=utf-8" });
+          var sun_url = URL.createObjectURL(sun_blob);
+          var sun_link = document.createElement("a");
+          sun_link.href = sun_url;
+          sun_link.download = "矿石清单-" + new Date().toISOString().slice(0, 10) + ".csv";
+          document.body.appendChild(sun_link);
+          sun_link.click();
+          document.body.removeChild(sun_link);
+          URL.revokeObjectURL(sun_url);
+          sun_ui.toast("已导出 " + (sun_data.list || []).length + " 条矿石数据", "success");
+        })
+        .catch(function (sun_error) {
+          sun_ui.toast(sun_error.message, "error");
+        });
+    });
+  }
+
   sun_fill_image_select();
   sun_load_categories().then(function () {
     sun_load_list();

@@ -3268,3 +3268,13 @@ body {
     transition: none;
   }
 }
+
+/* ==================== 28. 键盘可达性 ==================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--sun_gold);
+  outline-offset: 2px;
+}

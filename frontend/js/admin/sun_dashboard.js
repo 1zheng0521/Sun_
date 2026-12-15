@@ -34,6 +34,7 @@
     sun_charts.category = echarts.init(document.getElementById("sun_chart_category"));
     sun_charts.week = echarts.init(document.getElementById("sun_chart_week"));
     sun_charts.views = echarts.init(document.getElementById("sun_chart_views"));
+    sun_charts.favorite = echarts.init(document.getElementById("sun_chart_favorite"));
     window.addEventListener("resize", sun_ui.debounce(function () {
       Object.keys(sun_charts).forEach(function (sun_key) {
         if (sun_charts[sun_key]) {
@@ -176,6 +177,51 @@
     sun_charts.views.setOption(sun_option, true);
   }
 
+  function sun_render_favorite(sun_list) {
+    var sun_option = sun_base_option();
+    sun_option.grid = { left: 78, right: 40, top: 16, bottom: 20 };
+    sun_option.xAxis = {
+      type: "value",
+      minInterval: 1,
+      splitLine: { lineStyle: { color: SUN_LINE } },
+      axisLabel: { color: SUN_TEXT, fontSize: 11 }
+    };
+    sun_option.yAxis = {
+      type: "category",
+      data: sun_list.map(function (sun_item) {
+        return sun_item.name;
+      }),
+      axisLine: { lineStyle: { color: SUN_LINE } },
+      axisTick: { show: false },
+      axisLabel: { color: SUN_TEXT, fontSize: 11 }
+    };
+    sun_option.series = [
+      {
+        type: "bar",
+        barWidth: 12,
+        data: sun_list.map(function (sun_item) {
+          return sun_item.value;
+        }),
+        itemStyle: {
+          borderRadius: [0, 6, 6, 0],
+          color: {
+            type: "linear",
+            x: 0,
+            y: 0,
+            x2: 1,
+            y2: 0,
+            colorStops: [
+              { offset: 0, color: "#9d8cf5" },
+              { offset: 1, color: SUN_GOLD }
+            ]
+          }
+        },
+        label: { show: true, position: "right", color: SUN_TEXT, fontSize: 11 }
+      }
+    ];
+    sun_charts.favorite.setOption(sun_option, true);
+  }
+
   function sun_count_up(sun_el, sun_value) {
     if (!sun_el) {
       return;
@@ -212,6 +258,7 @@
         sun_render_category(sun_data.categoryDist || []);
         sun_render_week(sun_data.weekNew || []);
         sun_render_views((sun_data.topViews || []).slice().reverse());
+        sun_render_favorite((sun_data.topFavorite || []).slice().reverse());
       })
       .catch(function (sun_error) {
         sun_ui.toast(sun_error.message, "error");

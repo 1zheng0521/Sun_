@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0e13">
   <title>矿石管理 · 矿石志管理端</title>
+  <link rel="icon" type="image/svg+xml" href="../images/sun_favicon.svg">
   <link rel="stylesheet" href="../css/sun_base.css">
   <link rel="stylesheet" href="../css/sun_admin.css">
 </head>
@@ -65,6 +66,10 @@
               <input type="text" id="sun_mineral_kw" placeholder="按矿石名称或化学式搜索" maxlength="30">
             </div>
             <button type="button" class="sun_btn sun_btn_ghost" id="sun_mineral_search">搜索</button>
+            <button type="button" class="sun_btn sun_btn_ghost" id="sun_mineral_export">
+              <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_chart"></use></svg>
+              导出 CSV
+            </button>
             <div class="sun_admin_spacer"></div>
             <button type="button" class="sun_btn" id="sun_mineral_add">
               <svg class="sun_icon sun_icon_sm" aria-hidden="true"><use href="../images/sun_icons.svg#sun_icon_plus"></use></svg>
